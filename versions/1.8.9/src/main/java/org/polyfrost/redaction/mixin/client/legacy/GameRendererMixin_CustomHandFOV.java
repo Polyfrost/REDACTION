@@ -26,7 +26,7 @@ public abstract class GameRendererMixin_CustomHandFOV {
         overrideHandFov = true;
     }
 
-    @Inject(method = "renderItemInHand", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;perspective:I", opcode = Opcodes.GETFIELD, ordinal = 1))
+    @Inject(method = "renderItemInHand", at = @At(value = "FIELD", target = "Lnet/minecraft/client/options/GameOptions;perspective:I", opcode = Opcodes.GETFIELD, ordinal = 1))
     private void resetFOV(float partialTicks, int xOffset, CallbackInfo ci) {
         resetFOVMatrix(partialTicks, xOffset);
     }

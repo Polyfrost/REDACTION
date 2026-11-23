@@ -82,12 +82,7 @@ repositories {
 dependencies {
     minecraft("com.mojang:minecraft:$mcversion")
     if (isOrnithe) {
-        mappings(ploceus!!.layeredMappings {
-            mappings("net.ornithemc:feather-gen2:$mcversion+build.${sc.properties.get<String>("deps.feather_build")}:v2") {
-                containsUnpick()
-            }
-            mappings(rootProject.file("mappings/feather-overrides.tiny"))
-        })
+        mappings(ploceus!!.featherMappings(sc.properties.get<String>("deps.feather_build")))
     } else {
         loomx.applyMojangMappings()
     }

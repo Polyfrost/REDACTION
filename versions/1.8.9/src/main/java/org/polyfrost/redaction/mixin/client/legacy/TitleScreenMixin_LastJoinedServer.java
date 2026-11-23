@@ -29,7 +29,7 @@ public class TitleScreenMixin_LastJoinedServer extends Screen {
         String ip = RedactionConfig.INSTANCE.getLastServerIP();
         if (button.id == 45678998 && RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getLastServerJoined() && !ip.trim().isEmpty()) {
             ServerListEntry entry = new ServerListEntry(ServerManager.getServerName(ip), ip, Minecraft.getInstance().isLocalServer());
-            this.minecraft.setScreen(new ConnectScreen(this, this.minecraft, entry));
+            this.minecraft.openScreen(new ConnectScreen(this, this.minecraft, entry));
         }
     }
 }
