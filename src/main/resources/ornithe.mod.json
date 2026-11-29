@@ -18,7 +18,7 @@
     "client": [
       {
         "adapter": "kotlin",
-        "value": "org.polyfrost.redaction.RedactionEntrypoint"
+        "value": "org.polyfrost.redaction.client.RedactionClient"
       }
     ]
   },
@@ -28,6 +28,7 @@
   "depends": {
     "minecraft": "${mc_compat}",
     "fabricloader": ">=0.17",
+    "java": ">=25",
     "oneconfigv1": ">=${oneconfig_version}",
     "fabric-language-kotlin": "*"
   }
