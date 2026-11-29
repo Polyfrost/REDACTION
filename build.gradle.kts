@@ -51,7 +51,7 @@ val requiredJava: JavaVersion = when {
 }
 
 val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
-    ?.asList().orEmpty().map { it.toString() }
+    ?.asList().orEmpty().map { it.toString() }.ifEmpty { listOf(mcversion) }
 
 repositories {
     fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
@@ -59,7 +59,6 @@ repositories {
         filter { groups.forEach(::includeGroup) }
     }
 
-    mavenLocal()
     mavenCentral()
     google()
     maven("https://repo.polyfrost.org/releases") { name = "Polyfrost Releases" }
@@ -123,7 +122,7 @@ if (isOrnithe) sourceSets.main {
 }
 
 loom {
-    fabricModJsonPath = rootProject.file("src/main/resources/${if (isOrnithe) "ornithe" else "fabric"}.mod.json")
+    fabricModJsonPath = rootProject.file("src/main/resources/$loader.mod.json")
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1")
@@ -163,7 +162,6 @@ tasks.withType<KotlinCompile>().configureEach {
 bloom {
     replacement("@MOD_ID@", modid)
     replacement("@MOD_NAME@", modname)
-    replacement("@MOD_VERSION@", modversion)
 }
 
 tasks {
@@ -266,7 +264,7 @@ publishMods {
             projectId = modrinthId
             accessToken = modrinthToken.orEmpty()
 
-            minecraftVersions.addAll(compatibleVersions.ifEmpty { listOf(mcversion) })
+            minecraftVersions.addAll(compatibleVersions)
 
             requires("oneconfig", "fabric-language-kotlin")
             if (!isOrnithe) requires("fabric-api")
@@ -278,7 +276,7 @@ publishMods {
             projectId = curseforgeId
             accessToken = curseforgeToken.orEmpty()
 
-            minecraftVersions.addAll(compatibleVersions.ifEmpty { listOf(mcversion) })
+            minecraftVersions.addAll(compatibleVersions)
             client = true
 
             requires("oneconfig", "fabric-language-kotlin")

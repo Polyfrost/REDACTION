@@ -11,7 +11,7 @@ A flat hotbar that runs the full width of your screen.
 
 - Custom bar and highlight colors
 - Slot numbers on your items
-- The highlight slides between slots (Fabric versions)
+- The highlight slides between slots
 
 ![Blackbar](.github/images/blackbar.gif)
 
@@ -27,15 +27,12 @@ Adds snow behind your inventory screen.
 ### And a few more
 
 - A title screen button that rejoins the last server you played on
-- A live server preview in Direct Connect while you type the address
 - Custom FOV for your hand and held item
-
-![Server preview](.github/images/server-preview.gif)
 
 ## Supported versions
 
-- Minecraft 1.8.9 on Ornithe.
-- Minecraft 1.21.1-26.3 on Fabric.
+- Minecraft 1.8.9 on Ornithe. This build needs Java 25 or newer.
+- Minecraft 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11 and 26.1-26.3 on Fabric.
 
 REDACTION needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin. The Fabric builds also need Fabric API.
 

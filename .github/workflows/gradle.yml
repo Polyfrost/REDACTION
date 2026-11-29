@@ -2,7 +2,8 @@ name: Build with Gradle
 
 on:
   push:
-    branches: '*'
+    # other branches are built by their pull request
+    branches: [main]
     paths-ignore:
       - 'README.md'
       - 'LICENSE'
@@ -24,13 +25,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  versions:
+    name: "Read versions"
+    runs-on: "ubuntu-latest"
+    outputs:
+      list: ${{ steps.read.outputs.list }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: settings.gradle.kts
+          sparse-checkout-cone-mode: false
+
+      # settings.gradle.kts is the one list of versions, so a new version is built here without editing this file
+      - id: read
+        run: echo "list=[$(sed -n 's/.*versions(\(.*\)).*/\1/p' settings.gradle.kts)]" >> "$GITHUB_OUTPUT"
+
   build:
     name: "Build ${{ matrix.version }}"
+    needs: versions
     runs-on: "ubuntu-latest"
     strategy:
       fail-fast: false
       matrix:
-        version: ["1.8.9", "1.21.1", "1.21.4", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3"]
+        version: ${{ fromJSON(needs.versions.outputs.list) }}
 
     steps:
       - uses: actions/checkout@v6
