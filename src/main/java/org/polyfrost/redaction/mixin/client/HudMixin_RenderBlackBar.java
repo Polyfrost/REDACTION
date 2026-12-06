@@ -2,10 +2,7 @@ package org.polyfrost.redaction.mixin.client;
 
 //? if >=1.21.8 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?} elif >=1.21.4 {
-/*import java.util.function.Function;
-import net.minecraft.client.renderer.rendertype.RenderType;
-*///?}
+//?}
 import com.llamalad7.mixinextras.injector.WrapWithCondition;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -65,15 +62,7 @@ abstract class HudMixin_RenderBlackBar {
     private boolean skipReplacedSprite(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
         return !BlackBar.replacesSprite(sprite);
     }
-    //?} elif >=1.21.4 {
-    /*@WrapWithCondition(method = "extractItemHotbar", at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Ljava/util/function/Function;Lnet/minecraft/resources/Identifier;IIII)V"
-    ))
-    private boolean skipReplacedSprite(GuiGraphicsExtractor graphics, Function<Identifier, RenderType> renderType, Identifier sprite, int x, int y, int width, int height) {
-        return !BlackBar.replacesSprite(sprite);
-    }
-    *///?} else {
+    //?} else {
     /*@WrapWithCondition(method = "extractItemHotbar", at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/resources/Identifier;IIII)V"

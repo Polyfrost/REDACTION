@@ -4,8 +4,6 @@ package org.polyfrost.redaction.client.features.particles
 import org.joml.Matrix3x2fc
 //?} else if >1.8.9
 //import com.mojang.blaze3d.vertex.PoseStack
-//? if >=1.21.8 && <=1.21.10
-//import org.joml.Matrix3x2f
 
 //? if >1.8.9 {
 import com.mojang.blaze3d.vertex.VertexConsumer
@@ -195,12 +193,9 @@ object ParticleRenderer {
     ): VertexConsumer {
         //? if >=1.21.8 {
         return this.addVertexWith2DPose(
-            //~ if <=1.21.10 'pose' -> 'pose as Matrix3x2f'
             pose,
             x,
             y,
-            //? if 1.21.8
-            //0f
         )
         //?} else
         //return this.addVertex(pose.last(), x, y, 0f)

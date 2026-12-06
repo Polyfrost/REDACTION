@@ -13,7 +13,7 @@ class ParticleRenderState(
     private val renderPipeline: RenderPipeline,
     private val build: (VertexConsumer) -> Unit
 ) : GuiElementRenderState {
-    override fun buildVertices(vertexConsumer: VertexConsumer, /*? if 1.21.8 {*/ /*f: Float *//*?}*/) = build(vertexConsumer)
+    override fun buildVertices(vertexConsumer: VertexConsumer) = build(vertexConsumer)
 
     override fun pipeline() = renderPipeline
     override fun textureSetup() = TextureSetup.noTexture()
