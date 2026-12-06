@@ -193,7 +193,7 @@ object BlackBar {
             //? if >=1.21.8 {
             //stop vanillaHUD from forcing shadow
             //~ if <26.1 'addText' -> 'submitText'
-            graphics.guiRenderState.addText(GuiTextRenderState(mc.font, FormattedCharSequence.forward(number, Style.EMPTY), Matrix3x2f(pose), 0, 0, color, 0, shadow, /*? if >=1.21.11 {*/false, /*?}*/ null))
+            graphics.guiRenderState.addText(GuiTextRenderState(mc.font, FormattedCharSequence.forward(number, Style.EMPTY), Matrix3x2f(pose), 0, 0, color, 0, shadow, false, null))
             //?} else
             //graphics.drawString(mc.font, number, 0, 0, color, shadow)
             //? if >=1.21.8 {

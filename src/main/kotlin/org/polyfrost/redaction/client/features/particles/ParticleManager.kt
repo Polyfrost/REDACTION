@@ -96,18 +96,12 @@ object ParticleManager {
     /*private val PARTICLE by lazy {
         RenderType.create(
             "redaction_particles",
-            //? if <=1.21.4 {
-            /*DefaultVertexFormat.POSITION_COLOR,
+            DefaultVertexFormat.POSITION_COLOR,
             VertexFormat.Mode.TRIANGLES,
-            *///?}
             1536,
-            //? if >=1.21.5
-            PARTICLE_PIPELINE,
             RenderType.CompositeState.builder()
-                //? if <=1.21.4 {
-                /*.setShaderState(RenderStateShard.RENDERTYPE_GUI_SHADER)
+                .setShaderState(RenderStateShard.RENDERTYPE_GUI_SHADER)
                 .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
-                *///?}
                 .createCompositeState(false)
         )
     }
@@ -115,19 +109,13 @@ object ParticleManager {
     private val PARTICLE_CONNECTIONS by lazy {
         RenderType.create(
             "redaction_particle_connections",
-            //? if <=1.21.4 {
-            /*DefaultVertexFormat.POSITION_COLOR,
+            DefaultVertexFormat.POSITION_COLOR,
             VertexFormat.Mode.QUADS,
-            *///?}
             1536,
-            //? if >=1.21.5
-            PARTICLE_CONNECTION_PIPELINE,
             RenderType.CompositeState.builder()
-                //? if <=1.21.4 {
-                /*.setShaderState(RenderStateShard.RENDERTYPE_GUI_SHADER)
+                .setShaderState(RenderStateShard.RENDERTYPE_GUI_SHADER)
                 .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
                 .setCullState(RenderStateShard.NO_CULL)
-                *///?}
                 .createCompositeState(false)
         )
     }
