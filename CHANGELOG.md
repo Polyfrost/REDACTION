@@ -1,3 +1,6 @@
+# Unreleased changes
+- Updated to OneConfig 1.11.0
+
 # 2.2.0
 
 ### Blackbar
