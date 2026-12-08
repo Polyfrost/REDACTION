@@ -8,7 +8,7 @@ publish.modrinth.id = "Gapz72zt"
 publish.curseforge.id = "1147999"
 
 deps.fabric_loader = "0.19.3"
-deps.oneconfig = "1.11.1"
+deps.oneconfig = "1.11.2"
 deps.junit = "6.1.3"
 deps.errorprone = "2.51.0"
 
@@ -48,5 +48,4 @@ deps.fabric_api = "0.161.0+26.3"
 mod.mc_compat = ">=26.4-alpha <26.5-alpha"
 mod.mc_releases = ["26.4"]
 deps.fabric_loader = "0.20.1"
-deps.oneconfig = "1.11.2"
 deps.fabric_api = "0.169.2+26.4"
