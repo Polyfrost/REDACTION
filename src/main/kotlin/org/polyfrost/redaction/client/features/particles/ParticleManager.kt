@@ -18,16 +18,16 @@ import org.polyfrost.redaction.client.features.particles.render.ParticleRenderSt
 //import net.minecraft.client.renderer.rendertype.RenderType
 
 //? if >=26.4 {
-/*import com.mojang.renderpearl.api.pipeline.BlendFunction
+import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.renderer.BindGroupLayouts
-*///?}
+//?}
 
 //? if >=1.21.5 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 //~ if >=26.4 'renderer.RenderPipelines' -> 'renderer.pipeline.RenderPipelines'
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.resources.Identifier
 import org.polyfrost.redaction.RedactionConstants
 //?} else if >1.8.9
@@ -72,7 +72,7 @@ object ParticleManager {
     val appearAlpha: Float get() = if (RedactionConfig.snowFadeIn) openProgress else 1f
 
     //? if >=26.4 {
-    /*// 26.4 removed vanilla's GUI snippet, so this mirrors the shared part of RenderPipelines.gui
+    // 26.4 removed vanilla's GUI snippet, so this mirrors the shared part of RenderPipelines.gui
     private val GUI_SNIPPET by lazy {
         RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
             .withBindGroupLayout(BindGroupLayouts.PROJECTION)
@@ -82,12 +82,12 @@ object ParticleManager {
     }
 
     private fun guiPipeline(pipeline: RenderPipeline) = GuiPipeline.of { pipeline }
-    *///?}
+    //?}
 
     //? if >=1.21.5 {
     private val PARTICLE_PIPELINE by lazy {
         //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particles"))
             //? if >=26.2 {
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
@@ -101,7 +101,7 @@ object ParticleManager {
 
     private val PARTICLE_CONNECTION_PIPELINE by lazy {
         //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
+        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particle_connections"))
             //? if >=26.2 {
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
@@ -148,7 +148,7 @@ object ParticleManager {
         //? if >1.8.9 {
         ScreenEvents.BEFORE_INIT.register { _, screen, _, _ ->
             //~ if <26.1 'beforeExtract' -> 'beforeRender'
-            ScreenEvents.beforeExtract(screen).register { _, graphics/*? if <26.4 {*/, _, _, _/*?}*/ ->
+            ScreenEvents.beforeExtract(screen).register { _, graphics/*? if <26.4 {*//*, _, _, _*//*?}*/ ->
                 renderParticles(graphics, screen)
             }
         }
@@ -264,9 +264,9 @@ object ParticleManager {
         RedactionConfig.modEnabled && RedactionConfig.addSnow && screen is AbstractContainerScreen<*>
 
     //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
-    private fun mouseX(graphics: GuiGraphicsExtractor) = mc.mouseHandler.xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)
+    private fun mouseX(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledXPos(mc.window)
     //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
-    private fun mouseY(graphics: GuiGraphicsExtractor) = mc.mouseHandler.ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)
+    private fun mouseY(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledYPos(mc.window)
 
     private var lastScreen = WeakReference<Screen>(null)
 
