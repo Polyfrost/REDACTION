@@ -1,12 +1,12 @@
 package org.polyfrost.redaction.mixin.client;
 
-//? if >=26.4-alpha {
+//? if >=26.4 {
 /*import net.minecraft.client.gui.GuiPipeline;
 *///?} elif >=1.21.8 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //?}
 import com.llamalad7.mixinextras.injector.WrapWithCondition;
-//? if <26.4-alpha
+//? if <26.4
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //~ if <26.2 'Hud' -> 'Gui'
@@ -31,7 +31,7 @@ abstract class HudMixin_RenderBlackBar {
 
     //~ if <26.1 'extract' -> 'render' {
     @Inject(method = "extractItemHotbar", at = @At("HEAD"))
-    private void drawBlackBar(GuiGraphicsExtractor graphics/*? if <26.4-alpha {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    private void drawBlackBar(GuiGraphicsExtractor graphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
         redaction$slotNumbersDrawn = false;
         Player player = this.getCameraPlayer();
         if (player != null && BlackBar.isActive()) BlackBar.drawBlackBar(graphics, player);
@@ -40,7 +40,7 @@ abstract class HudMixin_RenderBlackBar {
 
     @Inject(method = "extractItemHotbar", at = @At(
             value = "INVOKE",
-            //? if >=26.4-alpha {
+            //? if >=26.4 {
             /*target = "Lnet/minecraft/client/gui/Hud;extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V",
             *///?} else {
             //~ if <26.2 'Hud;' -> 'Gui;'
@@ -48,14 +48,14 @@ abstract class HudMixin_RenderBlackBar {
             //?}
             ordinal = 0
     ))
-    private void drawSlotNumbersBehind(GuiGraphicsExtractor graphics/*? if <26.4-alpha {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    private void drawSlotNumbersBehind(GuiGraphicsExtractor graphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
         if (redaction$slotNumbersDrawn || !BlackBar.slotNumbersShown(true)) return;
         redaction$slotNumbersDrawn = true;
         BlackBar.drawSlotNumbers(graphics);
     }
 
     @Inject(method = "extractItemHotbar", at = @At("RETURN"))
-    private void drawSlotNumbersInFront(GuiGraphicsExtractor graphics/*? if <26.4-alpha {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    private void drawSlotNumbersInFront(GuiGraphicsExtractor graphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
         if (this.getCameraPlayer() != null && BlackBar.slotNumbersShown(false)) BlackBar.drawSlotNumbers(graphics);
         BlackBar.endContentOffset(graphics);
     }
@@ -66,14 +66,14 @@ abstract class HudMixin_RenderBlackBar {
     //~ if <26.1 'extract' -> 'render'
     @WrapWithCondition(method = "extractItemHotbar", at = @At(
             value = "INVOKE",
-            //? if >=26.4-alpha {
+            //? if >=26.4 {
             /*target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
             *///?} else {
             //~ if <26.3 'renderpearl/api/pipeline' -> 'blaze3d/pipeline'
             target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"
             //?}
     ))
-    //~ if >=26.4-alpha 'RenderPipeline' -> 'GuiPipeline'
+    //~ if >=26.4 'RenderPipeline' -> 'GuiPipeline'
     private boolean skipReplacedSprite(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
         return !BlackBar.replacesSprite(sprite);
     }
