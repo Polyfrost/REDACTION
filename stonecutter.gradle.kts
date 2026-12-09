@@ -7,8 +7,11 @@ stonecutter active "26.3" /* [SC] DO NOT EDIT */
 stonecutter {
     parameters {
         replacements {
-            string(current.parsed < "26.3") {
+            // RenderPipeline lives in renderpearl only on 26.3
+            string(current.parsed < "26.3" || current.parsed >= "26.4") {
                 replace("com.mojang.renderpearl.api.pipeline.RenderPipeline", "com.mojang.blaze3d.pipeline.RenderPipeline")
+            }
+            string(current.parsed < "26.3") {
                 replace("com.mojang.renderpearl.api.pipeline.PrimitiveTopology", "com.mojang.blaze3d.PrimitiveTopology")
             }
             string(current.parsed < "26.1") {

@@ -2,6 +2,9 @@ package org.polyfrost.redaction.client.features.particles.render
 
 //? if >=1.21.8 {
 import com.mojang.blaze3d.vertex.VertexConsumer
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline
+*///?} else
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
@@ -10,6 +13,7 @@ import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
 
 class ParticleRenderState(
+    //~ if >=26.4 'RenderPipeline' -> 'GuiPipeline'
     private val renderPipeline: RenderPipeline,
     private val build: (VertexConsumer) -> Unit
 ) : GuiElementRenderState {

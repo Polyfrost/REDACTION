@@ -32,7 +32,7 @@ Adds snow behind your inventory screen.
 ## Supported versions
 
 - Minecraft 1.8.9 on Ornithe. This build needs Java 25 or newer.
-- Minecraft 1.21.1, 1.21.11, and 26.1-26.3 on Fabric.
+- Minecraft 1.21.1, 1.21.11, 26.1–26.3, and 26.4 on Fabric.
 
 REDACTION needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin. The Fabric builds also need Fabric API.
 
