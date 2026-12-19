@@ -1,9 +1,9 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.render.platform.GlStateManager;
+import net.minecraft.client.renderer.GameRenderer;
 import org.lwjgl.util.glu.Project;
 import org.objectweb.asm.Opcodes;
 import org.polyfrost.redaction.client.RedactionConfig;
@@ -21,12 +21,12 @@ public abstract class GameRendererMixin_CustomHandFOV {
     @Shadow private Minecraft minecraft;
     @Unique private boolean overrideHandFov = false;
 
-    @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/GlStateManager;loadIdentity()V", shift = At.Shift.AFTER, ordinal = 0))
+    @Inject(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/GlStateManager;loadIdentity()V", shift = At.Shift.AFTER, ordinal = 0))
     private void modifyFov(float partialTicks, int xOffset, CallbackInfo ci) {
         overrideHandFov = true;
     }
 
-    @Inject(method = "renderItemInHand", at = @At(value = "FIELD", target = "Lnet/minecraft/client/options/GameOptions;perspective:I", opcode = Opcodes.GETFIELD, ordinal = 1))
+    @Inject(method = "renderItemInHand", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;perspective:I", opcode = Opcodes.GETFIELD, ordinal = 1))
     private void resetFOV(float partialTicks, int xOffset, CallbackInfo ci) {
         if (!redaction$customFov()) return;
         GlStateManager.matrixMode(5889);

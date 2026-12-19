@@ -24,8 +24,8 @@ object ServerManager {
             RedactionConfig.save()
         }
         //?} else {
-        /*if (!mc.isSingleplayer) {
-            val server = mc.currentServerEntry?.takeUnless { it.isLocal } ?: return
+        /*if (!mc.hasSingleplayerServer()) {
+            val server = mc.currentServer?.takeUnless { it.isLocal } ?: return
             RedactionConfig.lastServerIP = server.ip
             RedactionConfig.save()
         }

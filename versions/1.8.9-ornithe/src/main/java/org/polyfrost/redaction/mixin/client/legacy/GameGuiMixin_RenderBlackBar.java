@@ -1,12 +1,12 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.platform.Lighting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GameGui;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.render.Window;
-import net.minecraft.client.render.platform.GlStateManager;
-import net.minecraft.client.render.platform.Lighting;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.living.player.PlayerEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import org.polyfrost.redaction.client.RedactionConfig;
 import org.polyfrost.redaction.client.features.BlackBar;
 import org.spongepowered.asm.mixin.Final;
@@ -17,18 +17,18 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(GameGui.class)
+@Mixin(Gui.class)
 public abstract class GameGuiMixin_RenderBlackBar {
-    @Shadow protected abstract void renderItemSlot(int slot, int x, int z, float tickDelta, PlayerEntity player);
+    @Shadow protected abstract void renderItemSlot(int slot, int x, int z, float tickDelta, Player player);
 
     @Shadow @Final private Minecraft minecraft;
 
     @Inject(method = "renderHotbar", at = @At("HEAD"), cancellable = true)
     private void renderBlackBar(Window window, float tickDelta, CallbackInfo ci) {
         if (BlackBar.isActive()) {
-            Entity camera = this.minecraft.getCamera();
-            if (!(camera instanceof PlayerEntity)) return;
-            PlayerEntity player = (PlayerEntity) camera;
+            Entity camera = this.minecraft.getCameraEntity();
+            if (!(camera instanceof Player)) return;
+            Player player = (Player) camera;
             ci.cancel();
 
             BlackBar.INSTANCE.render(player);
@@ -57,7 +57,7 @@ public abstract class GameGuiMixin_RenderBlackBar {
         }
     }
 
-    @Inject(method = "renderHotbar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/platform/Lighting;turnOnGui()V"))
+    @Inject(method = "renderHotbar", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Lighting;turnOnGui()V"))
     private void renderSlotNumbersBehind(Window window, float tickDelta, CallbackInfo ci) {
         if (BlackBar.slotNumbersShown(true)) redaction$drawSlotNumbers(window, true);
     }
@@ -80,12 +80,12 @@ public abstract class GameGuiMixin_RenderBlackBar {
         GlStateManager.blendFuncSeparate(invert ? 775 : 770, invert ? 769 : 771, 1, 0);
         for (int j = 0; j < 9; ++j) {
             String number = BlackBar.slotLabel(j);
-            float[] placement = BlackBar.slotNumberPlacement(BlackBar.slotX(screenCenter, j), y, this.minecraft.textRenderer.getWidth(number));
+            float[] placement = BlackBar.slotNumberPlacement(BlackBar.slotX(screenCenter, j), y, this.minecraft.font.width(number));
             GlStateManager.pushMatrix();
             GlStateManager.translatef(placement[0], placement[1], depth);
             GlStateManager.scalef(scale, scale, 1f);
             GlStateManager.translatef(placement[2], placement[3], 0f);
-            this.minecraft.textRenderer.draw(number, 0, 0, RedactionConfig.INSTANCE.getBlackbarSlotNumberColor().getArgb(), RedactionConfig.INSTANCE.getSlotNumberShadow());
+            this.minecraft.font.draw(number, 0, 0, RedactionConfig.INSTANCE.getBlackbarSlotNumberColor().getArgb(), RedactionConfig.INSTANCE.getSlotNumberShadow());
             GlStateManager.popMatrix();
         }
         GlStateManager.blendFuncSeparate(770, 771, 1, 0);
