@@ -206,7 +206,7 @@ object ParticleRenderer {
         GlStateManager.enableBlend()
         GlStateManager.disableTexture()
         GlStateManager.disableAlphaTest()
-        GlStateManager.blendFuncSeparate(770, 771, 1, 0)
+        GlStateManager.blendFuncSeparate(770, 771, 1, 771)
 
         val tess = Tesselator.getInstance()
         val buf = tess.buffer
@@ -241,7 +241,7 @@ object ParticleRenderer {
         GlStateManager.disableTexture()
         GlStateManager.disableAlphaTest()
         GlStateManager.disableCull()
-        GlStateManager.blendFuncSeparate(770, 771, 1, 0)
+        GlStateManager.blendFuncSeparate(770, 771, 1, 771)
         GlStateManager.shadeModel(7425)
 
         val tess = Tesselator.getInstance()
