@@ -10,7 +10,8 @@ import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(GuiRenderState.class)
 abstract class GuiRenderStateMixin_SingleBlur {
-    @Shadow private int firstStratumAfterBlur;
+    @Shadow
+    private int firstStratumAfterBlur;
 
     @WrapMethod(method = "blurBeforeThisStratum")
     private void redaction$inline$skipSecondBlur(Operation<Void> original) {

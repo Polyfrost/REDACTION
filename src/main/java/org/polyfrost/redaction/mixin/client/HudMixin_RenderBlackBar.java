@@ -25,9 +25,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //~ if <26.2 'Hud' -> 'Gui'
 @Mixin(Hud.class)
 abstract class HudMixin_RenderBlackBar {
-    @Shadow protected abstract @Nullable Player getCameraPlayer();
+    @Shadow
+    protected abstract @Nullable Player getCameraPlayer();
 
-    @Unique private boolean redaction$slotNumbersDrawn;
+    @Unique
+    private boolean redaction$slotNumbersDrawn;
 
     //~ if <26.1 'extract' -> 'render' {
     @Inject(method = "extractItemHotbar", at = @At("HEAD"))

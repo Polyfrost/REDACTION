@@ -87,32 +87,38 @@ object ParticleManager {
 
     //? if >=1.21.5 {
     private val PARTICLE_PIPELINE by lazy {
-        //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particles"))
-            //? if >=26.2 {
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
-            //?} else
-            //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .build())
+        //~ if >=26.4 'RenderPipelines.register(' -> 'guiPipeline('
+        guiPipeline(
+            //~ if >=26.4 'RenderPipelines.GUI_SNIPPET' -> 'GUI_SNIPPET'
+            RenderPipeline.builder(GUI_SNIPPET)
+                .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particles"))
+                //? if >=26.2 {
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+                //?} else
+                //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+                .withVertexShader("core/position_color")
+                .withFragmentShader("core/position_color")
+                .build()
+        )
     }
 
     private val PARTICLE_CONNECTION_PIPELINE by lazy {
-        //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particle_connections"))
-            //? if >=26.2 {
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            //?} else
-            //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .withCull(false)
-            .build())
+        //~ if >=26.4 'RenderPipelines.register(' -> 'guiPipeline('
+        guiPipeline(
+            //~ if >=26.4 'RenderPipelines.GUI_SNIPPET' -> 'GUI_SNIPPET'
+            RenderPipeline.builder(GUI_SNIPPET)
+                .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particle_connections"))
+                //? if >=26.2 {
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                //?} else
+                //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+                .withVertexShader("core/position_color")
+                .withFragmentShader("core/position_color")
+                .withCull(false)
+                .build()
+        )
     }
     //?}
 

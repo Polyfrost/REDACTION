@@ -558,13 +558,22 @@ object RedactionConfig : Config(
             if (blackbarAnimate || blackbarHideInChat) Property.Display.SHOWN else Property.Display.DISABLED
         }
         listOf(
-            "blackbarDividerColor", "blackbarDividerThickness", "blackbarDividerHeight", "blackbarDividersBehind",
+            "blackbarDividerColor",
+            "blackbarDividerThickness",
+            "blackbarDividerHeight",
+            "blackbarDividersBehind",
             "blackbarDividersOverSelection"
         ).forEach { addDependency(it, "blackbarDividers") }
 
         listOf(
-            "blackbarSlotKeybinds", "blackbarShortKeyNames", "slotNumberPosition", "slotNumberScale", "blackbarSlotNumberColor",
-            "slotNumberShadow", "slotNumbersBehindItems", "blackbarInvertSlotNumbers"
+            "blackbarSlotKeybinds",
+            "blackbarShortKeyNames",
+            "slotNumberPosition",
+            "slotNumberScale",
+            "blackbarSlotNumberColor",
+            "slotNumberShadow",
+            "slotNumbersBehindItems",
+            "blackbarInvertSlotNumbers"
         ).forEach { addDependency(it, "blackbarSlotNumbers") }
         addDependency("blackbarShortKeyNames", "blackbarSlotKeybinds")
 
