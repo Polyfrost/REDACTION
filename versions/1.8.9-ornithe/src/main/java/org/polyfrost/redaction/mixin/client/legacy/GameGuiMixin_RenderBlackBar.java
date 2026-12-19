@@ -1,11 +1,12 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Lighting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.render.Window;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import org.polyfrost.redaction.client.RedactionConfig;
 import org.polyfrost.redaction.client.features.BlackBar;
@@ -23,47 +24,45 @@ public abstract class GameGuiMixin_RenderBlackBar {
 
     @Shadow @Final private Minecraft minecraft;
 
-    @Inject(method = "renderHotbar", at = @At("HEAD"), cancellable = true)
-    private void renderBlackBar(Window window, float tickDelta, CallbackInfo ci) {
-        if (BlackBar.isActive()) {
-            Entity camera = this.minecraft.getCameraEntity();
-            if (!(camera instanceof Player)) return;
-            Player player = (Player) camera;
-            ci.cancel();
-
-            BlackBar.INSTANCE.render(player);
-            GlStateManager.pushMatrix();
-            GlStateManager.translatef(0f, BlackBar.contentOffset(), 0f);
-            if (BlackBar.slotNumbersShown(true)) redaction$drawSlotNumbers(window, false);
-
-            GlStateManager.enableDepthTest();
-            GlStateManager.enableRescaleNormal();
-            GlStateManager.enableBlend();
-            GlStateManager.blendFuncSeparate(770, 771, 1, 0);
-            Lighting.turnOnGui();
-
-            int screenCenter = window.getWidth() / 2;
-            int y = BlackBar.slotY(window.getHeight());
-            for (int j = 0; j < 9; ++j) {
-                renderItemSlot(j, BlackBar.slotX(screenCenter, j), y, tickDelta, player);
-            }
-
-            Lighting.turnOff();
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.disableBlend();
-
-            if (BlackBar.slotNumbersShown(false)) redaction$drawSlotNumbers(window, false);
-            GlStateManager.popMatrix();
+    @WrapMethod(method = "renderHotbar")
+    private void redaction$inline$renderBlackBar(Window window, float tickDelta, Operation<Void> original) {
+        if (!BlackBar.isActive() || !(this.minecraft.getCameraEntity() instanceof Player player)) {
+            original.call(window, tickDelta);
+            return;
         }
+
+        BlackBar.INSTANCE.render(player);
+        GlStateManager.pushMatrix();
+        GlStateManager.translatef(0f, BlackBar.contentOffset(), 0f);
+        if (BlackBar.slotNumbersShown(true)) redaction$drawSlotNumbers(window, false);
+
+        GlStateManager.enableDepthTest();
+        GlStateManager.enableRescaleNormal();
+        GlStateManager.enableBlend();
+        GlStateManager.blendFuncSeparate(770, 771, 1, 0);
+        Lighting.turnOnGui();
+
+        int screenCenter = window.getWidth() / 2;
+        int y = BlackBar.slotY(window.getHeight());
+        for (int j = 0; j < 9; ++j) {
+            renderItemSlot(j, BlackBar.slotX(screenCenter, j), y, tickDelta, player);
+        }
+
+        Lighting.turnOff();
+        GlStateManager.disableRescaleNormal();
+        GlStateManager.disableBlend();
+
+        if (BlackBar.slotNumbersShown(false)) redaction$drawSlotNumbers(window, false);
+        GlStateManager.popMatrix();
     }
 
     @Inject(method = "renderHotbar", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Lighting;turnOnGui()V"))
-    private void renderSlotNumbersBehind(Window window, float tickDelta, CallbackInfo ci) {
+    private void redaction$renderSlotNumbersBehind(Window window, float tickDelta, CallbackInfo ci) {
         if (BlackBar.slotNumbersShown(true)) redaction$drawSlotNumbers(window, true);
     }
 
     @Inject(method = "renderHotbar", at = @At("TAIL"))
-    private void renderSlotNumbersInFront(Window window, float tickDelta, CallbackInfo ci) {
+    private void redaction$renderSlotNumbersInFront(Window window, float tickDelta, CallbackInfo ci) {
         if (BlackBar.slotNumbersShown(false)) redaction$drawSlotNumbers(window, false);
     }
 
