@@ -33,7 +33,7 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
             ),
             index = 2
     )
-    private int modifyMultiplayerWidth(int i, @Local Component multiplayerDisabledReason) {
+    private int redaction$modifyMultiplayerWidth(int i, @Local Component multiplayerDisabledReason) {
         return multiplayerDisabledReason == null && ServerManager.showsButton() ? 98 : i;
     }
 
@@ -47,7 +47,7 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
             )
     )
     //~ if <1.21.4 'CallbackInfoReturnable<Integer>' -> 'CallbackInfo'
-    private void addLastServerButton(int topPos, int spacing, CallbackInfoReturnable<Integer> cir, @Local Component multiplayerDisabledReason) {
+    private void redaction$addLastServerButton(int topPos, int spacing, CallbackInfoReturnable<Integer> cir, @Local Component multiplayerDisabledReason) {
         if (multiplayerDisabledReason != null || !ServerManager.showsButton()) return;
 
         //~ if <1.21.4 'topPos' -> 'topPos + spacing'

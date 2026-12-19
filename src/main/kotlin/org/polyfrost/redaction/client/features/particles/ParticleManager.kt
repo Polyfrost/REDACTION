@@ -41,11 +41,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import java.lang.ref.WeakReference
 //?} else {
-/*import net.minecraft.client.render.platform.GlStateManager
-import net.minecraft.client.render.vertex.DefaultVertexFormat
-import net.minecraft.client.render.vertex.Tesselator
-import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen
-import org.lwjgl.input.Mouse
+/*import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
@@ -86,32 +82,38 @@ object ParticleManager {
 
     //? if >=1.21.5 {
     private val PARTICLE_PIPELINE by lazy {
-        //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particles"))
-            //? if >=26.2 {
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
-            //?} else
-            //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .build())
+        //~ if >=26.4 'RenderPipelines.register(' -> 'guiPipeline('
+        guiPipeline(
+            //~ if >=26.4 'RenderPipelines.GUI_SNIPPET' -> 'GUI_SNIPPET'
+            RenderPipeline.builder(GUI_SNIPPET)
+                .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particles"))
+                //? if >=26.2 {
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+                //?} else
+                //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+                .withVertexShader("core/position_color")
+                .withFragmentShader("core/position_color")
+                .build()
+        )
     }
 
     private val PARTICLE_CONNECTION_PIPELINE by lazy {
-        //~ if >=26.4 'RenderPipelines.register(RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)' -> 'guiPipeline(RenderPipeline.builder(GUI_SNIPPET)'
-        guiPipeline(RenderPipeline.builder(GUI_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particle_connections"))
-            //? if >=26.2 {
-            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-            .withPrimitiveTopology(PrimitiveTopology.QUADS)
-            //?} else
-            //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .withCull(false)
-            .build())
+        //~ if >=26.4 'RenderPipelines.register(' -> 'guiPipeline('
+        guiPipeline(
+            //~ if >=26.4 'RenderPipelines.GUI_SNIPPET' -> 'GUI_SNIPPET'
+            RenderPipeline.builder(GUI_SNIPPET)
+                .withLocation(Identifier.fromNamespaceAndPath(RedactionConstants.ID, "particle_connections"))
+                //? if >=26.2 {
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                //?} else
+                //.withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+                .withVertexShader("core/position_color")
+                .withFragmentShader("core/position_color")
+                .withCull(false)
+                .build()
+        )
     }
     //?}
 
@@ -263,11 +265,6 @@ object ParticleManager {
     private fun shouldRender(screen: Screen) =
         RedactionConfig.modEnabled && RedactionConfig.addSnow && screen is AbstractContainerScreen<*>
 
-    //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
-    private fun mouseX(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledXPos(mc.window)
-    //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
-    private fun mouseY(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledYPos(mc.window)
-
     private var lastScreen = WeakReference<Screen>(null)
 
     private var drawPending = false
@@ -290,7 +287,11 @@ object ParticleManager {
 
         val screenChanged = screen !== lastScreen.get()
         if (screenChanged) lastScreen = WeakReference(screen)
-        updateAll(mouseX(graphics), mouseY(graphics), graphics.guiWidth(), graphics.guiHeight(), screenChanged)
+        //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
+        val mouseX = mc.mouseHandler.getScaledXPos(mc.window)
+        //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
+        val mouseY = mc.mouseHandler.getScaledYPos(mc.window)
+        updateAll(mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), screenChanged)
         drawPending = true
     }
 
