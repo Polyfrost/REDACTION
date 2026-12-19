@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.spectator.SpectatorGui;
 import net.minecraft.client.gui.spectator.categories.SpectatorPage;
 import org.polyfrost.redaction.client.features.BlackBar;
-import org.polyfrost.redaction.mixin.client.accessor.SpectatorGuiAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -31,7 +30,7 @@ abstract class SpectatorGuiMixin_RenderBlackBar {
         Operation<Void> original
     ) {
         if (BlackBar.isActive()) {
-            BlackBar.extractSpectatorBlackBar(graphics, alpha, screenCenter, y, page, (SpectatorGuiAccessor) this);
+            BlackBar.extractSpectatorBlackBar(graphics, alpha, screenCenter, y, page, instance);
         } else {
             original.call(instance, graphics, alpha, screenCenter, y, page);
         }

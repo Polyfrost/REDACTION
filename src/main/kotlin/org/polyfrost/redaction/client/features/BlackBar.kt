@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.renderer.Rect2i
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.HumanoidArm
-import org.polyfrost.redaction.mixin.client.accessor.SpectatorGuiAccessor
+import net.minecraft.client.gui.components.spectator.SpectatorGui
 import net.minecraft.client.gui.spectator.categories.SpectatorPage
 //?} else {
 /*
@@ -208,14 +208,14 @@ object BlackBar {
         screenCenter: Int,
         y: Int,
         page: SpectatorPage,
-        spectatorGui: SpectatorGuiAccessor
+        spectatorGui: SpectatorGui
     ) {
         val x = screenCenter - HALF_HOTBAR_WIDTH + page.selectedSlot * SLOT_PITCH + selectionInset
         drawBackground(graphics, x.toFloat(), y.toFloat(), alpha, page.selectedSlot >= 0)
 
         for (slot in 0..8) {
-            //~ if <26.1 'invokeExtractSlot' -> 'invokeRenderSlot'
-            spectatorGui.invokeExtractSlot(
+            //~ if <26.1 'extractSlot' -> 'renderSlot'
+            spectatorGui.extractSlot(
                 graphics,
                 slot,
                 slotX(screenCenter, slot),
