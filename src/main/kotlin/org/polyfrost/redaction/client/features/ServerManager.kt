@@ -18,7 +18,8 @@ object ServerManager {
     private fun saveLastServerIp() {
         if (!RedactionConfig.lastServerJoined) return
         //? if >1.8.9 {
-        if (mc.singleplayerServer == null || mc.singleplayerServer!!.isPublished) {
+        val integratedServer = mc.singleplayerServer
+        if (integratedServer == null || integratedServer.isPublished) {
             val server = mc.currentServer?.takeUnless { it.isRealm || it.isLan } ?: return
             RedactionConfig.lastServerIP = server.ip
             RedactionConfig.save()

@@ -308,11 +308,6 @@ object ParticleManager {
     private fun shouldRender(screen: Screen) =
         RedactionConfig.modEnabled && RedactionConfig.addSnow && screen is AbstractContainerScreen<*>
 
-    //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
-    private fun mouseX(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledXPos(mc.window)
-    //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
-    private fun mouseY(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledYPos(mc.window)
-
     private var lastScreen = WeakReference<Screen>(null)
 
     private var drawPending = false
@@ -335,7 +330,11 @@ object ParticleManager {
 
         val screenChanged = screen !== lastScreen.get()
         if (screenChanged) lastScreen = WeakReference(screen)
-        updateAll(mouseX(graphics), mouseY(graphics), graphics.guiWidth(), graphics.guiHeight(), screenChanged)
+        //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
+        val mouseX = mc.mouseHandler.getScaledXPos(mc.window)
+        //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
+        val mouseY = mc.mouseHandler.getScaledYPos(mc.window)
+        updateAll(mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), screenChanged)
         drawPending = true
     }
 
