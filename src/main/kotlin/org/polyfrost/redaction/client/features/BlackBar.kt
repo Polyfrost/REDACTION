@@ -265,7 +265,12 @@ object BlackBar {
     private fun dividerWidth(realPixelInGuiPixels: Float) = max(RedactionConfig.blackbarDividerThickness, realPixelInGuiPixels)
 
     private fun drawBarLayers(
-        screenWidth: Int, selectionX: Float, y: Float, realPixelInGuiPixels: Float, alpha: Float, drawSelection: Boolean,
+        screenWidth: Int,
+        selectionX: Float,
+        y: Float,
+        realPixelInGuiPixels: Float,
+        alpha: Float,
+        drawSelection: Boolean,
         fill: (x: Float, y: Float, width: Float, height: Float, top: Int, bottom: Int) -> Unit
     ) {
         val left = screenWidth / 2 - HALF_HOTBAR_WIDTH
@@ -283,8 +288,10 @@ object BlackBar {
         dividers(DIVIDERS_BEHIND_BAR)
         val cut = RedactionConfig.blackbarCutOff
         fillColor(
-            if (cut) (left + selectionInset).toFloat() else 0f, y,
-            (if (cut) HOTBAR_WIDTH - selectionInset * 2 else screenWidth).toFloat(), HOTBAR_HEIGHT.toFloat(),
+            if (cut) (left + selectionInset).toFloat() else 0f,
+            y,
+            (if (cut) HOTBAR_WIDTH - selectionInset * 2 else screenWidth).toFloat(),
+            HOTBAR_HEIGHT.toFloat(),
             RedactionConfig.blackbarColor
         )
         dividers(DIVIDERS_OVER_BAR)
@@ -389,5 +396,5 @@ object BlackBar {
         GlStateManager.enableAlphaTest()
         GlStateManager.enableTexture()
     }
-     *///?}
+    *///?}
 }

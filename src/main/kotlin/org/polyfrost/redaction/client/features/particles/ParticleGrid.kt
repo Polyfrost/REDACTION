@@ -7,9 +7,11 @@ class ParticleGrid(
     val margin: Int,
 ) {
     @PublishedApi internal val columns = ((width + margin * 2) / cellSize).coerceAtLeast(1)
+
     @PublishedApi internal val rows = ((height + margin * 2) / cellSize).coerceAtLeast(1)
 
     @PublishedApi internal val cellStart = IntArray(rows * columns + 1)
+
     @PublishedApi internal var order = IntArray(0)
     private val fillAt = IntArray(rows * columns)
 
@@ -34,6 +36,7 @@ class ParticleGrid(
     }
 
     @PublishedApi internal fun column(x: Float) = ((x + margin) / cellSize).toInt().coerceIn(0, columns - 1)
+
     @PublishedApi internal fun row(y: Float) = ((y + margin) / cellSize).toInt().coerceIn(0, rows - 1)
     private fun cellOf(x: Float, y: Float) = row(y) * columns + column(x)
 }

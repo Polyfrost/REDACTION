@@ -13,21 +13,21 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class SpectatorGuiMixin_RenderBlackBar {
     //~ if <26.1 'extract' -> 'render' {
     @WrapOperation(
-        method = "extractHotbar",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/components/spectator/SpectatorGui;extractPage(Lnet/minecraft/client/gui/GuiGraphicsExtractor;FIILnet/minecraft/client/gui/spectator/categories/SpectatorPage;)V"
-        )
+            method = "extractHotbar",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/components/spectator/SpectatorGui;extractPage(Lnet/minecraft/client/gui/GuiGraphicsExtractor;FIILnet/minecraft/client/gui/spectator/categories/SpectatorPage;)V"
+            )
     )
     //~}
     private void redaction$inline$renderSpectatorBlackBar(
-        SpectatorGui instance,
-        GuiGraphicsExtractor graphics,
-        float alpha,
-        int screenCenter,
-        int y,
-        SpectatorPage page,
-        Operation<Void> original
+            SpectatorGui instance,
+            GuiGraphicsExtractor graphics,
+            float alpha,
+            int screenCenter,
+            int y,
+            SpectatorPage page,
+            Operation<Void> original
     ) {
         if (BlackBar.isActive()) {
             BlackBar.extractSpectatorBlackBar(graphics, alpha, screenCenter, y, page, instance);
