@@ -269,8 +269,8 @@ object BlackBar {
         fill: (x: Float, y: Float, width: Float, height: Float, top: Int, bottom: Int) -> Unit
     ) {
         val left = screenWidth / 2 - HALF_HOTBAR_WIDTH
-        fun fillColor(x: Float, y: Float, width: Float, height: Float, color: PolyColor) =
-            fill(x, y, width, height, applyAlpha(color.argb, alpha), applyAlpha(color.bottomArgb, alpha))
+        fun fillColor(fx: Float, fy: Float, width: Float, height: Float, color: PolyColor) =
+            fill(fx, fy, width, height, applyAlpha(color.argb, alpha), applyAlpha(color.bottomArgb, alpha))
         fun dividers(point: Int) {
             if (!dividersShown(point)) return
             val width = dividerWidth(realPixelInGuiPixels)
