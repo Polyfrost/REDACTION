@@ -1,20 +1,20 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
-import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.polyfrost.redaction.client.features.particles.ParticleManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(InventoryMenuScreen.class)
+@Mixin(AbstractContainerScreen.class)
 public class ScreenMixin_RenderParticles {
     @Inject(method = "render", at = @At("HEAD"))
     private void renderParticles(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         ParticleManager.renderParticlesLegacy();
     }
 
-    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/game/inventory/InventoryMenuScreen;renderBackground()V", shift = At.Shift.AFTER))
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBackground()V", shift = At.Shift.AFTER))
     private void renderParticlesAboveDim(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         ParticleManager.renderParticlesLegacyAboveDim();
     }

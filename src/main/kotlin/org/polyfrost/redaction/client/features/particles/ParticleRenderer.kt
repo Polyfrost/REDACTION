@@ -8,8 +8,8 @@ import org.joml.Matrix3x2fc
 //? if >1.8.9 {
 import com.mojang.blaze3d.vertex.VertexConsumer
 //?} else {
-/*import net.minecraft.client.render.platform.GlStateManager
-import net.minecraft.client.render.vertex.BufferBuilder
+/*import com.mojang.blaze3d.platform.GlStateManager
+import com.mojang.blaze3d.vertex.BufferBuilder
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
 *///?}

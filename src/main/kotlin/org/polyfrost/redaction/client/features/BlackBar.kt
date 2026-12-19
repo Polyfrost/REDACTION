@@ -1,26 +1,23 @@
 package org.polyfrost.redaction.client.features
 
+import net.minecraft.client.gui.screens.ChatScreen
+import net.minecraft.world.entity.player.Player
+import org.polyfrost.redaction.client.RedactionConfig
 //? if >1.8.9 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.renderer.Rect2i
 import org.polyfrost.redaction.client.features.particles.Particle
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.HumanoidArm
-import net.minecraft.world.entity.player.Player
-import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.mixin.client.accessor.SpectatorGuiAccessor
 import net.minecraft.client.gui.spectator.categories.SpectatorPage
 //?} else {
 /*
-import net.minecraft.client.render.platform.GlStateManager
+import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
-import net.minecraft.client.options.GameOptions
-import net.minecraft.client.gui.screen.game.ChatScreen
-import net.minecraft.entity.living.player.PlayerEntity
+import net.minecraft.client.Options
 import org.lwjgl.opengl.Display
-import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.client.features.particles.ParticleRenderer.argb
 *///?}
 //? if >=1.21.8 {
@@ -314,7 +311,7 @@ object BlackBar {
         val name = if (key.isUnbound) "" else key.translatedKeyMessage.string
         //?} else {
         /*val code = mc.options.hotbarKeyBindings[slot].keyCode
-        val name = if (code == 0) "" else GameOptions.getKeyName(code)
+        val name = if (code == 0) "" else Options.getKeyName(code)
         *///?}
         return if (RedactionConfig.blackbarShortKeyNames) shortKeyName(name) else name
     }
@@ -355,7 +352,7 @@ object BlackBar {
     }
     //? if 1.8.9 {
     /*
-    fun render(player: PlayerEntity) {
+    fun render(player: Player) {
         val scaledWidth = mc.window.guiScaledWidth
         val scaledHeight = mc.window.guiScaledHeight
         val left = scaledWidth / 2 - HALF_HOTBAR_WIDTH

@@ -41,11 +41,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import java.lang.ref.WeakReference
 //?} else {
-/*import net.minecraft.client.render.platform.GlStateManager
-import net.minecraft.client.render.vertex.DefaultVertexFormat
-import net.minecraft.client.render.vertex.Tesselator
-import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen
-import org.lwjgl.input.Mouse
+/*import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
