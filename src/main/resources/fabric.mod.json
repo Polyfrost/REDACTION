@@ -26,10 +26,10 @@
         "mixins.${mod_id}.json"
     ],
     "depends": {
-        "minecraft": "${mc_compat}",
-        "fabricloader": ">=0.17",
+        "minecraft": "${minecraft_version_range}",
+        "fabricloader": ">=${loader_version}",
+        "java": ">=${java_version}",
         "oneconfigv1": ">=${oneconfig_version}",
-        "fabric-screen-api-v1": "*",
         "fabric-language-kotlin": "*"
     },
     "custom": {
