@@ -13,14 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin_DisableHandLighting {
     @Inject(method = "setHandLightColor", at = @At("HEAD"), cancellable = true)
-    private void skipHandLightColor(AbstractClientPlayer player, CallbackInfo ci) {
+    private void redaction$skipHandLightColor(AbstractClientPlayer player, CallbackInfo ci) {
         if (redaction$isEnabled()) {
             ci.cancel();
         }
     }
 
     @WrapWithCondition(method = "rotate", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/Lighting;turnOn()V"))
-    private boolean skipItemLighting() {
+    private boolean redaction$skipItemLighting() {
         return !redaction$isEnabled();
     }
 

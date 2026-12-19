@@ -13,7 +13,7 @@ abstract class CameraMixin_CustomHandFOV {
     //~ if <26.1 'calculateHudFov' -> 'getFov'
     //~ if 1.21.1 'float' -> 'double' {
     @ModifyExpressionValue(method = "calculateHudFov", at = @At(value = "CONSTANT", args = "floatValue=70"))
-    private float modifyFov(float original) {
+    private float redaction$modifyFov(float original) {
         if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getCustomHandFOV()) {
             return RedactionConfig.INSTANCE.getClampedHandFOV();
         }

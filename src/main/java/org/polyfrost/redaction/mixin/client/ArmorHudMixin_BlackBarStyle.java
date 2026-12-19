@@ -1,23 +1,21 @@
 package org.polyfrost.redaction.mixin.client;
 
+//? if >=1.21.8 {
 //? if >=26.4 {
 import net.minecraft.client.gui.GuiPipeline;
-//?} elif >=1.21.8
+//?} else
 //import com.mojang.blaze3d.pipeline.RenderPipeline;
-//? if >=1.21.8 {
-import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import org.polyfrost.redaction.client.features.BlackBar;
-import org.spongepowered.asm.mixin.injection.At;
-//?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
 
 @Pseudo
 @Mixin(targets = "ru.berdinskiybear.armorhud.ArmorHudRenderer")
 abstract class ArmorHudMixin_BlackBarStyle {
-    //? if >=1.21.8 {
     @WrapWithCondition(method = "*", remap = false, require = 0, at = @At(
             value = "INVOKE",
             //? if >=26.4 {
@@ -37,5 +35,5 @@ abstract class ArmorHudMixin_BlackBarStyle {
         BlackBar.drawFrame(graphics, x, y, width, height, (color >>> 24) / 255f);
         return false;
     }
-    //?}
 }
+//?}

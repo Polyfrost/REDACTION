@@ -10,12 +10,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public class ScreenMixin_RenderParticles {
     @Inject(method = "render", at = @At("HEAD"))
-    private void renderParticles(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+    private void redaction$renderParticles(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         ParticleManager.renderParticlesLegacy();
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;renderBackground()V", shift = At.Shift.AFTER))
-    private void renderParticlesAboveDim(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+    private void redaction$renderParticlesAboveDim(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         ParticleManager.renderParticlesLegacyAboveDim();
     }
 }

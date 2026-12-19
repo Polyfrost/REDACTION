@@ -10,12 +10,12 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(GameRenderer.class)
 public abstract class GameRendererMixin_DisableHandLighting {
     @WrapWithCondition(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;enableLightMap()V"))
-    private boolean skipEnableLightMap(GameRenderer instance) {
+    private boolean redaction$skipEnableLightMap(GameRenderer instance) {
         return !redaction$isEnabled();
     }
 
     @WrapWithCondition(method = "renderItemInHand", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;disableLightMap()V"))
-    private boolean skipDisableLightMap(GameRenderer instance) {
+    private boolean redaction$skipDisableLightMap(GameRenderer instance) {
         return !redaction$isEnabled();
     }
 

@@ -20,7 +20,7 @@ abstract class SpectatorGuiMixin_RenderBlackBar {
         )
     )
     //~}
-    private void renderSpectatorBlackBar(
+    private void redaction$inline$renderSpectatorBlackBar(
         SpectatorGui instance,
         GuiGraphicsExtractor graphics,
         float alpha,

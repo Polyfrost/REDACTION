@@ -12,13 +12,14 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 abstract class FirstPersonHandsAndItemsRendererMixin_DisableHandLighting {
     // Packed light with max block and sky light, same value as vanilla's full bright constant
-    @Unique private static final int FULL_BRIGHT = 0xF000F0;
+    @Unique
+    private static final int redaction$FULL_BRIGHT = 0xF000F0;
 
     //~ if <26.2 'submitArmWithItem' -> 'renderArmWithItem'
     @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true)
-    private int disableHandLighting(int packedLight) {
+    private int redaction$disableHandLighting(int packedLight) {
         if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getDisableHandLighting()) {
-            return FULL_BRIGHT;
+            return redaction$FULL_BRIGHT;
         }
 
         return packedLight;
