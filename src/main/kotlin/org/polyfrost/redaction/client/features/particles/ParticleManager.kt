@@ -44,10 +44,13 @@ import java.lang.ref.WeakReference
 /*import net.minecraft.client.render.platform.GlStateManager
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
+import net.minecraft.client.gui.GuiElement
 import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.polyfrost.oneconfig.api.ui.v1.platform.ConfigPreview
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
 import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.client.features.FrameEase
@@ -242,6 +245,42 @@ object ParticleManager {
         }
 
         if (RedactionConfig.connectSnow) ParticleRenderer.findLines(currentParticles, realMouseX, realMouseY, width, height, margin)
+    }
+
+    private const val PREVIEW_BACKGROUND = 0xC8101010.toInt()
+
+    val previewGlow: Int
+        get() {
+            //? if >=1.21.8 {
+            if (RedactionConfig.snowGlow || (RedactionConfig.connectSnow && RedactionConfig.lineGlow)) return mc.options.menuBackgroundBlurriness
+            //?}
+            return 0
+        }
+
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    //~ if 1.8.9 '{ graphics, ' -> '{ '
+    val preview = ConfigPreview { graphics, width, height, mouseX, mouseY, _ ->
+        val screenWidth = mc.window.guiScaledWidth
+        val screenHeight = mc.window.guiScaledHeight
+        val left = (screenWidth - width) / 2
+        val top = (screenHeight - height) / 2
+        val cursorX = (mouseX + left).coerceIn(0, screenWidth).toDouble()
+        val cursorY = (mouseY + top).coerceIn(0, screenHeight).toDouble()
+        updateAll(cursorX, cursorY, screenWidth, screenHeight, null)
+        //? if >1.8.9 {
+        if (previewGlow == 0) graphics.fill(0, 0, width, height, PREVIEW_BACKGROUND)
+        //? if >=1.21.8 {
+        graphics.pose().translate(-left.toFloat(), -top.toFloat())
+        //?} else
+        //graphics.pose().translate(-left.toFloat(), -top.toFloat(), 0f)
+        drawSnow(graphics)
+        //?} else {
+        /*GuiElement.fill(0, 0, width, height, PREVIEW_BACKGROUND)
+        GlStateManager.pushMatrix()
+        GlStateManager.translatef(-left.toFloat(), -top.toFloat(), 0f)
+        drawSnowLegacy()
+        GlStateManager.popMatrix()
+        *///?}
     }
 
     private fun mouseButtonDown(button: Int): Boolean {

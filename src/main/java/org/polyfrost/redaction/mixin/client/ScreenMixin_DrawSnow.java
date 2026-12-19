@@ -1,33 +1,26 @@
 package org.polyfrost.redaction.mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import org.polyfrost.redaction.client.features.particles.ParticleManager;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Screen.class)
+@Mixin(value = Screen.class, priority = 900)
 abstract class ScreenMixin_DrawSnow {
     //~ if <26.1 'extract' -> 'render' {
-    @Inject(method = "extractTransparentBackground", at = @At("HEAD"))
-    private void drawSnowBelowDim(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    @WrapMethod(method = "extractTransparentBackground")
+    private void drawSnowAroundDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, false);
-    }
-
-    @Inject(method = "extractTransparentBackground", at = @At("TAIL"))
-    private void drawSnowAboveDim(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        original.call(graphics);
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, true);
     }
 
-    @Inject(method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"))
-    private void drawSnowBelowMenuDim(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    @WrapMethod(method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+    private void drawSnowAroundMenuDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, false);
-    }
-
-    @Inject(method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"))
-    private void drawSnowAboveMenuDim(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        original.call(graphics);
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, true);
     }
     //~}

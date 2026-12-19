@@ -43,7 +43,7 @@ object ParticleRenderer {
         lineCount = 0
         val mode = RedactionConfig.lineMode
         val mouseRange = RedactionConfig.mouseRange
-        val lineColor = RedactionConfig.lineColor.argb or 0xFF000000.toInt()
+        val lineColor = RedactionConfig.lineColor.argb
         val flakeColors = RedactionConfig.lineFlakeColors
 
         if (mode == LINES_TO_CURSOR) {
@@ -132,11 +132,10 @@ object ParticleRenderer {
 
     private fun faded(color: Int, reach: Float, strength: Float): Int {
         val alpha = (if (RedactionConfig.lineFade) 1f - reach else 1f) * strength * ParticleManager.appearAlpha
-        return (color and 0x00FFFFFF) or ((alpha * 255f).toInt() shl 24)
+        return Particle.applyAlpha(color, alpha)
     }
 
-    private fun flakeColor(particle: Particle): Int =
-        (particle.color and 0x00FFFFFF) or ((ParticleManager.appearAlpha * 255f).toInt() shl 24)
+    private fun flakeColor(particle: Particle): Int = Particle.applyAlpha(particle.color, ParticleManager.appearAlpha)
 
     //? if >1.8.9 {
     fun drawParticles(
@@ -206,6 +205,7 @@ object ParticleRenderer {
     /*fun drawParticles(particles: Collection<Particle>) {
         GlStateManager.enableBlend()
         GlStateManager.disableTexture()
+        GlStateManager.disableAlphaTest()
         GlStateManager.blendFuncSeparate(770, 771, 1, 0)
 
         val tess = Tesselator.getInstance()
@@ -229,6 +229,7 @@ object ParticleRenderer {
         tess.end()
 
         GlStateManager.enableTexture()
+        GlStateManager.enableAlphaTest()
         GlStateManager.disableBlend()
         GlStateManager.color4f(1f, 1f, 1f, 1f)
     }
@@ -238,6 +239,7 @@ object ParticleRenderer {
 
         GlStateManager.enableBlend()
         GlStateManager.disableTexture()
+        GlStateManager.disableAlphaTest()
         GlStateManager.disableCull()
         GlStateManager.blendFuncSeparate(770, 771, 1, 0)
         GlStateManager.shadeModel(7425)
@@ -259,6 +261,7 @@ object ParticleRenderer {
 
         GlStateManager.shadeModel(7424)
         GlStateManager.enableTexture()
+        GlStateManager.enableAlphaTest()
         GlStateManager.enableCull()
         GlStateManager.disableBlend()
         GlStateManager.color4f(1f, 1f, 1f, 1f)

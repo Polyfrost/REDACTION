@@ -1,3 +1,10 @@
+# 2.3.0
+- Snow and line colors now support opacity
+- Added a live preview to the Snow tab
+- Fixed snow not showing with Smooth GUI
+- Fixed slot numbers turning solid at 0% opacity on 1.8.9 and 1.21.1
+- Mark support for Minecraft 26.4.1
+
 # 2.2.1
 - Added support for Minecraft 26.4
 - Updated to OneConfig 1.11.2

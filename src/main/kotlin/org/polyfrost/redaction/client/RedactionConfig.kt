@@ -3,12 +3,16 @@ package org.polyfrost.redaction.client
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.Property
+import org.polyfrost.oneconfig.api.config.v1.Tree
 import org.polyfrost.oneconfig.api.config.v1.annotations.Color
 import org.polyfrost.oneconfig.api.config.v1.annotations.Dropdown
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include
 import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.redaction.RedactionConstants
+import org.polyfrost.redaction.client.features.particles.ParticleManager
+import org.polyfrost.redaction.client.features.particles.PreviewMetadata
 
 object RedactionConfig : Config(
     "${RedactionConstants.ID}.json",
@@ -283,7 +287,6 @@ object RedactionConfig : Config(
         description = "Use a gradient for multiple flake colors.",
         category = "Snow",
         subcategory = "Snow",
-        alpha = false,
         gradient = true
     )
     var snowColor = PolyColor.rgb(255, 255, 255)
@@ -383,8 +386,7 @@ object RedactionConfig : Config(
     @Color(
         title = "Line Color",
         category = "Snow",
-        subcategory = "Lines",
-        alpha = false
+        subcategory = "Lines"
     )
     var lineColor = PolyColor.rgb(255, 255, 255)
 
@@ -586,5 +588,17 @@ object RedactionConfig : Config(
         //listOf("snowGlow", "lineGlow", "blackbarRestyleOtherMods").forEach { hideIf(it) { true } }
 
         disableAllUnless("modEnabled")
+
+        listOf("modEnabled", "addSnow", "snowGlow", "connectSnow", "lineGlow").forEach {
+            addCallback(it, Runnable { PreviewMetadata.optionChanged() })
+        }
+    }
+
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    override fun onInitialized(tree: Tree) {
+        tree.addMetadata("preview", ParticleManager.preview)
+        tree.addMetadata("previewWidth", 240)
+        tree.addMetadata("previewHeight", 240)
+        PreviewMetadata.install(tree)
     }
 }

@@ -27,6 +27,12 @@ class Particle(
             return out
         }
 
+        fun applyAlpha(argb: Int, alphaMultiplier: Float): Int {
+            if (alphaMultiplier >= 1f) return argb
+            val a = ((argb ushr 24) * alphaMultiplier).toInt()
+            return (argb and 0x00FFFFFF) or (a shl 24)
+        }
+
         fun distance(dx: Float, dy: Float): Float =
             if (RedactionConfig.rangeShape == SHAPE_SQUARE) max(abs(dx), abs(dy)) else sqrt(dx * dx + dy * dy)
     }
@@ -82,7 +88,7 @@ class Particle(
         y = baseY + offsetY
 
         val snow = RedactionConfig.snowColor
-        color = (if (snow.gradientEnabled) lerpArgb(snow.argb, snow.gradientArgb, colorPosition) else snow.argb) or 0xFF000000.toInt()
+        color = if (snow.gradientEnabled) lerpArgb(snow.argb, snow.gradientArgb, colorPosition) else snow.argb
     }
 
     fun isNear(otherX: Float, otherY: Float, range: Float): Boolean = distance(x - otherX, y - otherY) < range
