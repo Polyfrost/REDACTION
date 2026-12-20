@@ -592,6 +592,9 @@ object RedactionConfig : Config(
         listOf("modEnabled", "addSnow", "snowGlow", "connectSnow", "lineGlow").forEach {
             addCallback(it, Runnable { PreviewMetadata.optionChanged() })
         }
+        listOf("snowFadeIn", "snowGrowIn", "openAnimationSpeed").forEach {
+            addCallback(it, Runnable { ParticleManager.replayOpening() })
+        }
     }
 
     @OptIn(ExperimentalOneConfigUiApi::class)

@@ -16,6 +16,7 @@
 		"client.TitleScreenMixin_LastJoinedServer",
 		"client.ArmorHudMixin_BlackBarStyle",
 		"client.GuiRenderStateMixin_SingleBlur",
+		"client.accessor.GuiRenderStateAccessor",
 		"client.accessor.SpectatorGuiAccessor"
 	]
 }

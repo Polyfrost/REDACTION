@@ -14,6 +14,7 @@ import java.nio.FloatBuffer
 //? if >=1.21.8 {
 import org.joml.Matrix3x2f
 import org.polyfrost.redaction.client.features.particles.render.ParticleRenderState
+import org.polyfrost.redaction.mixin.client.accessor.GuiRenderStateAccessor
 //?} else if >1.8.9
 //import net.minecraft.client.renderer.rendertype.RenderType
 
@@ -156,6 +157,10 @@ object ParticleManager {
             }
         }
         //?}
+    }
+
+    fun replayOpening() {
+        openProgress = 0f
     }
 
     private fun updateParticles(width: Int, height: Int, margin: Float) {
@@ -341,7 +346,9 @@ object ParticleManager {
         //? if >=1.21.8 {
         val glowSnow = RedactionConfig.snowGlow
         val glowLines = RedactionConfig.connectSnow && RedactionConfig.lineGlow
-        if ((glowSnow || glowLines) && mc.options.menuBackgroundBlurriness >= 1) {
+        // Only one blur runs per frame, so once another mod has scheduled it a glow copy would draw sharp
+        val blurScheduled = (graphics.guiRenderState as GuiRenderStateAccessor).`redaction$getFirstStratumAfterBlur`() != Int.MAX_VALUE
+        if ((glowSnow || glowLines) && !blurScheduled && mc.options.menuBackgroundBlurriness >= 1) {
             if (glowLines) {
                 //~ if <26.1 'addGuiElement' -> 'submitGuiElement'
                 graphics.guiRenderState.addGuiElement(lineState(graphics))
