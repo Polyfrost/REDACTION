@@ -167,7 +167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed Blackbar not applying and access transformers breaking
 
-## [1.3.6] - 2022-11-16
+## [1.3.6] - 2023-11-24
 
 ### Removed
 
