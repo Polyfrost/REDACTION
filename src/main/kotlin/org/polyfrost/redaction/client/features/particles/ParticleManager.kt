@@ -14,6 +14,7 @@ import java.nio.FloatBuffer
 //? if >=1.21.8 {
 import org.joml.Matrix3x2f
 import org.polyfrost.redaction.client.features.particles.render.ParticleRenderState
+import org.polyfrost.redaction.mixin.client.accessor.GuiRenderStateAccessor
 //?} else if >1.8.9
 //import net.minecraft.client.renderer.rendertype.RenderType
 
@@ -44,10 +45,13 @@ import java.lang.ref.WeakReference
 /*import net.minecraft.client.render.platform.GlStateManager
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
+import net.minecraft.client.gui.GuiElement
 import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
+import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
+import org.polyfrost.oneconfig.api.ui.v1.platform.ConfigPreview
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
 import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.client.features.FrameEase
@@ -155,6 +159,10 @@ object ParticleManager {
         //?}
     }
 
+    fun replayOpening() {
+        openProgress = 0f
+    }
+
     private fun updateParticles(width: Int, height: Int, margin: Float) {
         currentParticles.clear()
         repeat(targetCount(width, height, margin)) {
@@ -244,6 +252,46 @@ object ParticleManager {
         if (RedactionConfig.connectSnow) ParticleRenderer.findLines(currentParticles, realMouseX, realMouseY, width, height, margin)
     }
 
+    private const val PREVIEW_BACKGROUND = 0xC8101010.toInt()
+
+    val previewGlow: Int
+        get() {
+            //? if >=1.21.8 {
+            if (RedactionConfig.snowGlow || (RedactionConfig.connectSnow && RedactionConfig.lineGlow)) return mc.options.menuBackgroundBlurriness
+            //?}
+            return 0
+        }
+
+    @OptIn(ExperimentalOneConfigUiApi::class)
+    //~ if 1.8.9 '{ graphics, ' -> '{ '
+    val preview = ConfigPreview { graphics, width, height, mouseX, mouseY, _ ->
+        val screenWidth = mc.window.guiScaledWidth
+        val screenHeight = mc.window.guiScaledHeight
+        val left = (screenWidth - width) / 2
+        val top = (screenHeight - height) / 2
+        val cursorX = (mouseX + left).coerceIn(0, screenWidth).toDouble()
+        val cursorY = (mouseY + top).coerceIn(0, screenHeight).toDouble()
+        updateAll(cursorX, cursorY, screenWidth, screenHeight, null)
+        //? if >1.8.9 {
+        //? if >=1.21.8 {
+        graphics.pose().translate(-left.toFloat(), -top.toFloat())
+        //?} else
+        //graphics.pose().translate(-left.toFloat(), -top.toFloat(), 0f)
+        val dim = { if (previewGlow == 0) graphics.fill(left, top, left + width, top + height, PREVIEW_BACKGROUND) }
+        if (RedactionConfig.snowAboveDim) dim()
+        drawSnow(graphics)
+        if (!RedactionConfig.snowAboveDim) dim()
+        //?} else {
+        /*GlStateManager.pushMatrix()
+        GlStateManager.translatef(-left.toFloat(), -top.toFloat(), 0f)
+        val dim = { GuiElement.fill(left, top, left + width, top + height, PREVIEW_BACKGROUND) }
+        if (RedactionConfig.snowAboveDim) dim()
+        drawSnowLegacy()
+        if (!RedactionConfig.snowAboveDim) dim()
+        GlStateManager.popMatrix()
+        *///?}
+    }
+
     private fun mouseButtonDown(button: Int): Boolean {
         //? if >=26.3 {
         val buttons = SDLMouse.SDL_GetMouseState(null as FloatBuffer?, null as FloatBuffer?)
@@ -302,7 +350,9 @@ object ParticleManager {
         //? if >=1.21.8 {
         val glowSnow = RedactionConfig.snowGlow
         val glowLines = RedactionConfig.connectSnow && RedactionConfig.lineGlow
-        if ((glowSnow || glowLines) && mc.options.menuBackgroundBlurriness >= 1) {
+        // Only one blur runs per frame, so once another mod has scheduled it a glow copy would draw sharp
+        val blurScheduled = (graphics.guiRenderState as GuiRenderStateAccessor).`redaction$getFirstStratumAfterBlur`() != Int.MAX_VALUE
+        if ((glowSnow || glowLines) && !blurScheduled && mc.options.menuBackgroundBlurriness >= 1) {
             if (glowLines) {
                 //~ if <26.1 'addGuiElement' -> 'submitGuiElement'
                 graphics.guiRenderState.addGuiElement(lineState(graphics))

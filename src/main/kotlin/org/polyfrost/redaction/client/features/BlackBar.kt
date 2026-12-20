@@ -4,7 +4,6 @@ package org.polyfrost.redaction.client.features
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.renderer.Rect2i
-import org.polyfrost.redaction.client.features.particles.Particle
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.HumanoidArm
 import net.minecraft.world.entity.player.Player
@@ -34,6 +33,8 @@ import org.joml.Matrix3x2f
 //?}
 import org.polyfrost.compose.render.PolyColor
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
+import org.polyfrost.redaction.client.features.particles.Particle
+import org.polyfrost.redaction.client.features.particles.Particle.Companion.applyAlpha
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -304,7 +305,8 @@ object BlackBar {
 
     @JvmStatic
     fun slotNumbersShown(behindItems: Boolean) =
-        RedactionConfig.modEnabled && RedactionConfig.blackbarSlotNumbers && RedactionConfig.slotNumbersBehindItems == behindItems
+        RedactionConfig.modEnabled && RedactionConfig.blackbarSlotNumbers && RedactionConfig.slotNumbersBehindItems == behindItems &&
+            RedactionConfig.blackbarSlotNumberColor.argb ushr 24 >= 4
 
     @JvmStatic
     fun slotLabel(slot: Int): String {
@@ -348,11 +350,6 @@ object BlackBar {
 
     private val PolyColor.bottomArgb get() = if (gradientEnabled) gradientArgb else argb
 
-    private fun applyAlpha(argb: Int, alphaMultiplier: Float): Int {
-        if (alphaMultiplier >= 1f) return argb
-        val a = ((argb ushr 24) * alphaMultiplier).toInt()
-        return (argb and 0x00FFFFFF) or (a shl 24)
-    }
     //? if 1.8.9 {
     /*
     fun render(player: PlayerEntity) {
