@@ -273,17 +273,21 @@ object ParticleManager {
         val cursorY = (mouseY + top).coerceIn(0, screenHeight).toDouble()
         updateAll(cursorX, cursorY, screenWidth, screenHeight, null)
         //? if >1.8.9 {
-        if (previewGlow == 0) graphics.fill(0, 0, width, height, PREVIEW_BACKGROUND)
         //? if >=1.21.8 {
         graphics.pose().translate(-left.toFloat(), -top.toFloat())
         //?} else
         //graphics.pose().translate(-left.toFloat(), -top.toFloat(), 0f)
+        val dim = { if (previewGlow == 0) graphics.fill(left, top, left + width, top + height, PREVIEW_BACKGROUND) }
+        if (RedactionConfig.snowAboveDim) dim()
         drawSnow(graphics)
+        if (!RedactionConfig.snowAboveDim) dim()
         //?} else {
-        /*GuiElement.fill(0, 0, width, height, PREVIEW_BACKGROUND)
-        GlStateManager.pushMatrix()
+        /*GlStateManager.pushMatrix()
         GlStateManager.translatef(-left.toFloat(), -top.toFloat(), 0f)
+        val dim = { GuiElement.fill(left, top, left + width, top + height, PREVIEW_BACKGROUND) }
+        if (RedactionConfig.snowAboveDim) dim()
         drawSnowLegacy()
+        if (!RedactionConfig.snowAboveDim) dim()
         GlStateManager.popMatrix()
         *///?}
     }
