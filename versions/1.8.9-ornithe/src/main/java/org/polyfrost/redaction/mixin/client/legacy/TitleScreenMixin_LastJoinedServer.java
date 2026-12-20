@@ -1,7 +1,7 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screen.menu.multiplayer.ConnectScreen;
+import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
