@@ -258,6 +258,7 @@ object ParticleManager {
             return 0
         }
 
+    // live config previews have no stable API yet
     @OptIn(ExperimentalOneConfigUiApi::class)
     //~ if 1.8.9 '{ graphics, ' -> '{ '
     val preview = ConfigPreview { graphics, width, height, mouseX, mouseY, _ ->

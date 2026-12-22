@@ -613,6 +613,7 @@ object RedactionConfig : Config(
         }
     }
 
+    // live config previews have no stable API yet
     @OptIn(ExperimentalOneConfigUiApi::class)
     override fun onInitialized(tree: Tree) {
         tree.addMetadata("preview", ParticleManager.preview)
