@@ -1,7 +1,5 @@
 package org.polyfrost.redaction.mixin.client.legacy;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Lighting;
 import net.minecraft.client.Minecraft;
@@ -24,12 +22,10 @@ public abstract class GameGuiMixin_RenderBlackBar {
 
     @Shadow @Final private Minecraft minecraft;
 
-    @WrapMethod(method = "renderHotbar")
-    private void redaction$inline$renderBlackBar(Window window, float tickDelta, Operation<Void> original) {
-        if (!BlackBar.isActive() || !(this.minecraft.getCameraEntity() instanceof Player player)) {
-            original.call(window, tickDelta);
-            return;
-        }
+    @Inject(method = "renderHotbar", at = @At("HEAD"), cancellable = true)
+    private void redaction$renderBlackBar(Window window, float tickDelta, CallbackInfo ci) {
+        if (!BlackBar.isActive() || !(this.minecraft.getCameraEntity() instanceof Player player)) return;
+        ci.cancel();
 
         BlackBar.INSTANCE.render(player);
         GlStateManager.pushMatrix();
