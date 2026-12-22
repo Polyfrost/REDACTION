@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(GuiRenderState.class)
+// PolyCompose adds its blur merging through a mixin plugin, which at the same priority would run after this
+@Mixin(value = GuiRenderState.class, priority = 1100)
 abstract class GuiRenderStateMixin_SingleBlur {
     @Shadow
     private int firstStratumAfterBlur;

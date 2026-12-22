@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated to OneConfig 1.12.1
 - Fabric Loader 0.19.5 or newer is now required (0.20.1 on 26.4)
 
+### Fixed
+
+- Fixed the menu background blur going missing while a blurred OneConfig element is on screen
+
 ## [2.3.0] - 2026-12-20
 
 ### Added
