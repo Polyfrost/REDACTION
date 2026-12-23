@@ -5,3 +5,4 @@ mod.version = "2.3.0"
 
 publish.modrinth = "Gapz72zt"
 publish.curseforge = "1147999"
+publish.github = "Polyfrost/REDACTION"
