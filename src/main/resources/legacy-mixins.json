@@ -13,7 +13,6 @@
     "GameRendererMixin_CustomHandFOV",
     "GameRendererMixin_DisableHandLighting",
     "ItemInHandRendererMixin_DisableHandLighting",
-    "ItemRendererMixin_DisableHandLighting",
     "GameGuiMixin_RenderBlackBar",
     "TitleScreenMixin_LastJoinedServer"
   ]
