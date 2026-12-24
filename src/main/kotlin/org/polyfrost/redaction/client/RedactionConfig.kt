@@ -31,6 +31,13 @@ object RedactionConfig : Config(
     var modEnabled = true
 
     @Switch(
+        title = "Disable Hand Item Lighting",
+        description = "Render the held item and hand at full brightness.",
+        subcategory = "Hand"
+    )
+    var disableHandLighting = false
+
+    @Switch(
         title = "Custom Hand FOV",
         description = "Uses an alternate field of view value for your hand and held item.",
         subcategory = "Hand"

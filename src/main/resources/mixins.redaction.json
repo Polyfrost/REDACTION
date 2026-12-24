@@ -10,6 +10,7 @@
 	},
 	"client": [
 		"client.CameraMixin_CustomHandFOV",
+		"client.FirstPersonHandsAndItemsRendererMixin_DisableHandLighting",
 		"client.HudMixin_RenderBlackBar",
 		"client.ScreenMixin_DrawSnow",
 		"client.SpectatorGuiMixin_RenderBlackBar",

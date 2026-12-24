@@ -11,6 +11,8 @@
   "client": [
     "ScreenMixin_RenderParticles",
     "GameRendererMixin_CustomHandFOV",
+    "GameRendererMixin_DisableHandLighting",
+    "ItemInHandRendererMixin_DisableHandLighting",
     "GameGuiMixin_RenderBlackBar",
     "TitleScreenMixin_LastJoinedServer"
   ]
