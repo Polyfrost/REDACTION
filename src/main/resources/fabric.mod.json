@@ -31,5 +31,12 @@
         "oneconfigv1": ">=${oneconfig_version}",
         "fabric-screen-api-v1": "*",
         "fabric-language-kotlin": "*"
+    },
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.discord": "https://discord.gg/polyfrost"
+            }
+        }
     }
 }
