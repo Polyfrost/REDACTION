@@ -34,14 +34,7 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
             index = 2
     )
     private int modifyMultiplayerWidth(int i, @Local Component multiplayerDisabledReason) {
-        if (multiplayerDisabledReason != null) return i;
-
-        String ip = RedactionConfig.INSTANCE.getLastServerIP();
-        if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getLastServerJoined() && !ip.trim().isEmpty()) {
-            return 98;
-        }
-
-        return i;
+        return multiplayerDisabledReason == null && ServerManager.showsButton() ? 98 : i;
     }
 
     @Inject(
@@ -55,18 +48,18 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
     )
     //~ if <1.21.4 'CallbackInfoReturnable<Integer>' -> 'CallbackInfo'
     private void addLastServerButton(int topPos, int spacing, CallbackInfoReturnable<Integer> cir, @Local Component multiplayerDisabledReason) {
-        if (multiplayerDisabledReason != null) return;
+        if (multiplayerDisabledReason != null || !ServerManager.showsButton()) return;
 
+        //~ if <1.21.4 'topPos' -> 'topPos + spacing'
+        int buttonY = topPos;
         String ip = RedactionConfig.INSTANCE.getLastServerIP();
-        if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getLastServerJoined() && !ip.trim().isEmpty()) {
-            this.addRenderableWidget(Button.builder(Component.literal(ip), (button) -> {
-                ConnectScreen.startConnecting(
-                        this,
-                        this.minecraft,
-                        ServerAddress.parseString(ip),
-                        new ServerData(ServerManager.getServerName(ip), ip, ServerData.Type.OTHER), false, null
-                );
-            }).bounds(this.width / 2 + 2, this.height / 4 + 48 + spacing, 98, 20).build());
-        }
+        this.addRenderableWidget(Button.builder(Component.literal(ip), (button) -> {
+            ConnectScreen.startConnecting(
+                    this,
+                    this.minecraft,
+                    ServerAddress.parseString(ip),
+                    new ServerData(ip, ip, ServerData.Type.OTHER), false, null
+            );
+        }).bounds(this.width / 2 + 2, buttonY, 98, 20).build());
     }
 }

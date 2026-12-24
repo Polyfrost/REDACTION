@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.spectator.SpectatorGui;
 import net.minecraft.client.gui.spectator.categories.SpectatorPage;
-import org.polyfrost.redaction.client.RedactionConfig;
 import org.polyfrost.redaction.client.features.BlackBar;
 import org.polyfrost.redaction.mixin.client.accessor.SpectatorGuiAccessor;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,7 +30,7 @@ abstract class SpectatorGuiMixin_RenderBlackBar {
         SpectatorPage page,
         Operation<Void> original
     ) {
-        if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getBlackbar()) {
+        if (BlackBar.isActive()) {
             BlackBar.extractSpectatorBlackBar(graphics, alpha, screenCenter, y, page, (SpectatorGuiAccessor) this);
         } else {
             original.call(instance, graphics, alpha, screenCenter, y, page);

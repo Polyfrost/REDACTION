@@ -51,7 +51,7 @@ val requiredJava: JavaVersion = when {
 }
 
 val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
-    ?.asList().orEmpty().map { it.toString() }
+    ?.asList().orEmpty().map { it.toString() }.ifEmpty { listOf(mcversion) }
 
 repositories {
     fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
@@ -59,7 +59,6 @@ repositories {
         filter { groups.forEach(::includeGroup) }
     }
 
-    mavenLocal()
     mavenCentral()
     google()
     maven("https://repo.polyfrost.org/releases") { name = "Polyfrost Releases" }
@@ -76,27 +75,19 @@ repositories {
     strictMaven("https://maven.fabricmc.net/", "FabricMC", "net.fabricmc")
     strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
-    strictMaven("https://maven.pkg.jetbrains.space/public/p/compose/dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
+    strictMaven("https://redirector.kotlinlang.org/maven/compose-dev", "JetBrains Compose Dev", "org.jetbrains.skiko")
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:$mcversion")
     if (isOrnithe) {
-        mappings(ploceus!!.layeredMappings {
-            mappings("net.ornithemc:feather-gen2:$mcversion+build.${sc.properties.get<String>("deps.feather_build")}:v2") {
-                containsUnpick()
-            }
-            mappings(rootProject.file("mappings/feather-overrides.tiny"))
-        })
+        mappings(ploceus!!.featherMappings(sc.properties.get<String>("deps.feather_build")))
     } else {
         loomx.applyMojangMappings()
     }
 
     modImplementation("net.fabricmc:fabric-loader:$loaderversion")
     modImplementation("org.polyfrost.oneconfig:$mcversion-$loader:$oneconfigversion")
-    for (module in arrayOf("config", "config-impl", "events", "utils")) {
-        implementation("org.polyfrost.oneconfig:$module:$oneconfigversion")
-    }
 
     if (!isOrnithe) {
         val fapiversion: String = sc.properties["deps.fabric_api"]
@@ -128,7 +119,7 @@ if (isOrnithe) sourceSets.main {
 }
 
 loom {
-    fabricModJsonPath = rootProject.file("src/main/resources/${if (isOrnithe) "ornithe" else "fabric"}.mod.json")
+    fabricModJsonPath = rootProject.file("src/main/resources/$loader.mod.json")
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1")
@@ -168,7 +159,6 @@ tasks.withType<KotlinCompile>().configureEach {
 bloom {
     replacement("@MOD_ID@", modid)
     replacement("@MOD_NAME@", modname)
-    replacement("@MOD_VERSION@", modversion)
 }
 
 tasks {
@@ -271,7 +261,7 @@ publishMods {
             projectId = modrinthId
             accessToken = modrinthToken.orEmpty()
 
-            minecraftVersions.addAll(compatibleVersions.ifEmpty { listOf(mcversion) })
+            minecraftVersions.addAll(compatibleVersions)
 
             requires("oneconfig", "fabric-language-kotlin")
             if (!isOrnithe) requires("fabric-api")
@@ -283,7 +273,7 @@ publishMods {
             projectId = curseforgeId
             accessToken = curseforgeToken.orEmpty()
 
-            minecraftVersions.addAll(compatibleVersions.ifEmpty { listOf(mcversion) })
+            minecraftVersions.addAll(compatibleVersions)
             client = true
 
             requires("oneconfig", "fabric-language-kotlin")

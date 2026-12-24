@@ -15,7 +15,7 @@ abstract class CameraMixin_CustomHandFOV {
     @ModifyExpressionValue(method = "calculateHudFov", at = @At(value = "CONSTANT", args = "floatValue=70"))
     private float modifyFov(float original) {
         if (RedactionConfig.INSTANCE.getModEnabled() && RedactionConfig.INSTANCE.getCustomHandFOV()) {
-            return RedactionConfig.INSTANCE.getHandFOV();
+            return RedactionConfig.INSTANCE.getClampedHandFOV();
         }
 
         return original;

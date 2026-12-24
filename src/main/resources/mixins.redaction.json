@@ -10,15 +10,14 @@
 	},
 	"client": [
 		"client.CameraMixin_CustomHandFOV",
-		"client.DirectJoinServerScreenMixin_ServerPreview",
 		"client.FirstPersonHandsAndItemsRendererMixin_DisableHandLighting",
 		"client.HudMixin_RenderBlackBar",
+		"client.ScreenMixin_DrawSnow",
 		"client.SpectatorGuiMixin_RenderBlackBar",
 		"client.TitleScreenMixin_LastJoinedServer",
-		"client.accessor.HudAccessor",
-		"client.accessor.JoinMultiplayerScreenAccessor",
-		"client.accessor.OnlineServerEntryAccessor",
+		"client.ArmorHudMixin_BlackBarStyle",
+		"client.GuiRenderStateMixin_SingleBlur",
+		"client.accessor.GuiRenderStateAccessor",
 		"client.accessor.SpectatorGuiAccessor"
-	],
-	"verbose": true
+	]
 }

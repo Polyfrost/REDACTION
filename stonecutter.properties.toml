@@ -2,13 +2,13 @@ mod.name = "REDACTION"
 mod.description = "THE CLEANEST MINECRAFT EXPERIENCE EVER (no hacks included)."
 mod.id = "redaction"
 mod.group = "org.polyfrost"
-mod.version = "2.1.2"
+mod.version = "2.3.0"
 
 publish.modrinth.id = "Gapz72zt"
 publish.curseforge.id = "1147999"
 
 deps.fabric_loader = "0.19.3"
-deps.oneconfig = "1.8.0"
+deps.oneconfig = "1.11.2"
 deps.junit = "6.1.3"
 deps.errorprone = "2.51.0"
 
@@ -23,26 +23,6 @@ deps.feather_build = "2"
 mod.mc_compat = "1.21.1"
 mod.mc_releases = ["1.21.1"]
 deps.fabric_api = "0.116.15+1.21.1"
-
-["1.21.4"]
-mod.mc_compat = "1.21.4"
-mod.mc_releases = ["1.21.4"]
-deps.fabric_api = "0.119.4+1.21.4"
-
-["1.21.5"]
-mod.mc_compat = "1.21.5"
-mod.mc_releases = ["1.21.5"]
-deps.fabric_api = "0.128.2+1.21.5"
-
-["1.21.8"]
-mod.mc_compat = "1.21.8"
-mod.mc_releases = ["1.21.8"]
-deps.fabric_api = "0.136.1+1.21.8"
-
-["1.21.10"]
-mod.mc_compat = "1.21.10"
-mod.mc_releases = ["1.21.10"]
-deps.fabric_api = "0.138.4+1.21.10"
 
 ["1.21.11"]
 mod.mc_compat = "1.21.11"
@@ -63,3 +43,9 @@ deps.fabric_api = "0.157.0+26.2"
 mod.mc_compat = "~26.3"
 mod.mc_releases = ["26.3"]
 deps.fabric_api = "0.161.0+26.3"
+
+["26.4"]
+mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4", "26.4.1"]
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.2+26.4"

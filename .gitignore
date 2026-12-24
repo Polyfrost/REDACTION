@@ -34,3 +34,7 @@ Thumbs.db
 versions/*/logs
 versions/*/mods
 versions/*/oneconfig
+
+# jvm crash dumps
+hs_err_pid*.log
+replay_pid*.log
