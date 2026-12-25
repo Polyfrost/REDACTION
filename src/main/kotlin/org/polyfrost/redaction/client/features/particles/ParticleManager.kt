@@ -14,7 +14,6 @@ import java.nio.FloatBuffer
 //? if >=1.21.8 {
 import org.joml.Matrix3x2f
 import org.polyfrost.redaction.client.features.particles.render.ParticleRenderState
-import org.polyfrost.redaction.mixin.client.accessor.GuiRenderStateAccessor
 //?} else if >1.8.9
 //import net.minecraft.client.renderer.rendertype.RenderType
 
@@ -42,11 +41,8 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import java.lang.ref.WeakReference
 //?} else {
-/*import net.minecraft.client.render.platform.GlStateManager
-import net.minecraft.client.render.vertex.DefaultVertexFormat
-import net.minecraft.client.render.vertex.Tesselator
+/*import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.gui.GuiElement
-import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
@@ -262,6 +258,7 @@ object ParticleManager {
             return 0
         }
 
+    // live config previews have no stable API yet
     @OptIn(ExperimentalOneConfigUiApi::class)
     //~ if 1.8.9 '{ graphics, ' -> '{ '
     val preview = ConfigPreview { graphics, width, height, mouseX, mouseY, _ ->
@@ -311,11 +308,6 @@ object ParticleManager {
     private fun shouldRender(screen: Screen) =
         RedactionConfig.modEnabled && RedactionConfig.addSnow && screen is AbstractContainerScreen<*>
 
-    //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
-    private fun mouseX(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledXPos(mc.window)
-    //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
-    private fun mouseY(graphics: GuiGraphicsExtractor) = mc.mouseHandler.getScaledYPos(mc.window)
-
     private var lastScreen = WeakReference<Screen>(null)
 
     private var drawPending = false
@@ -338,7 +330,11 @@ object ParticleManager {
 
         val screenChanged = screen !== lastScreen.get()
         if (screenChanged) lastScreen = WeakReference(screen)
-        updateAll(mouseX(graphics), mouseY(graphics), graphics.guiWidth(), graphics.guiHeight(), screenChanged)
+        //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
+        val mouseX = mc.mouseHandler.getScaledXPos(mc.window)
+        //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
+        val mouseY = mc.mouseHandler.getScaledYPos(mc.window)
+        updateAll(mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), screenChanged)
         drawPending = true
     }
 
@@ -351,7 +347,7 @@ object ParticleManager {
         val glowSnow = RedactionConfig.snowGlow
         val glowLines = RedactionConfig.connectSnow && RedactionConfig.lineGlow
         // Only one blur runs per frame, so once another mod has scheduled it a glow copy would draw sharp
-        val blurScheduled = (graphics.guiRenderState as GuiRenderStateAccessor).`redaction$getFirstStratumAfterBlur`() != Int.MAX_VALUE
+        val blurScheduled = graphics.guiRenderState.firstStratumAfterBlur != Int.MAX_VALUE
         if ((glowSnow || glowLines) && !blurScheduled && mc.options.menuBackgroundBlurriness >= 1) {
             if (glowLines) {
                 //~ if <26.1 'addGuiElement' -> 'submitGuiElement'

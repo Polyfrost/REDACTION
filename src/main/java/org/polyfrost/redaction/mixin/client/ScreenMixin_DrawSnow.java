@@ -11,14 +11,14 @@ import org.spongepowered.asm.mixin.Mixin;
 abstract class ScreenMixin_DrawSnow {
     //~ if <26.1 'extract' -> 'render' {
     @WrapMethod(method = "extractTransparentBackground")
-    private void drawSnowAroundDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
+    private void redaction$inline$drawSnowAroundDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, false);
         original.call(graphics);
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, true);
     }
 
     @WrapMethod(method = "extractMenuBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
-    private void drawSnowAroundMenuDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
+    private void redaction$inline$drawSnowAroundMenuDim(GuiGraphicsExtractor graphics, Operation<Void> original) {
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, false);
         original.call(graphics);
         ParticleManager.drawAtDim(graphics, (Screen) (Object) this, true);

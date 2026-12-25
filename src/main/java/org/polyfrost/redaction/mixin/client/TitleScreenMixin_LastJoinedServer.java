@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.Nullable;
 import org.polyfrost.redaction.client.RedactionConfig;
 import org.polyfrost.redaction.client.features.ServerManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,7 +34,7 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
             ),
             index = 2
     )
-    private int modifyMultiplayerWidth(int i, @Local Component multiplayerDisabledReason) {
+    private int redaction$modifyMultiplayerWidth(int i, @Local @Nullable Component multiplayerDisabledReason) {
         return multiplayerDisabledReason == null && ServerManager.showsButton() ? 98 : i;
     }
 
@@ -47,7 +48,7 @@ abstract class TitleScreenMixin_LastJoinedServer extends Screen {
             )
     )
     //~ if <1.21.4 'CallbackInfoReturnable<Integer>' -> 'CallbackInfo'
-    private void addLastServerButton(int topPos, int spacing, CallbackInfoReturnable<Integer> cir, @Local Component multiplayerDisabledReason) {
+    private void redaction$addLastServerButton(int topPos, int spacing, CallbackInfoReturnable<Integer> cir, @Local @Nullable Component multiplayerDisabledReason) {
         if (multiplayerDisabledReason != null || !ServerManager.showsButton()) return;
 
         //~ if <1.21.4 'topPos' -> 'topPos + spacing'

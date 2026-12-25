@@ -8,7 +8,6 @@ import org.polyfrost.oneconfig.api.config.v1.Tree
 import org.polyfrost.oneconfig.internal.ui.shell.ShellController
 import org.polyfrost.redaction.client.RedactionConfig
 
-
 class PreviewMetadata private constructor(original: Map<String, Any>) : HashMap<String, Any>(original) {
     override fun get(key: String): Any? = when (key) {
         "preview" -> super.get(key).takeIf { optionRevision >= 0 && RedactionConfig.modEnabled && RedactionConfig.addSnow && snowTabOpen() }

@@ -8,8 +8,8 @@ import org.joml.Matrix3x2fc
 //? if >1.8.9 {
 import com.mojang.blaze3d.vertex.VertexConsumer
 //?} else {
-/*import net.minecraft.client.render.platform.GlStateManager
-import net.minecraft.client.render.vertex.BufferBuilder
+/*import com.mojang.blaze3d.platform.GlStateManager
+import com.mojang.blaze3d.vertex.BufferBuilder
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
 *///?}
@@ -81,7 +81,8 @@ object ParticleRenderer {
                 val color0 = if (flakeColors) particle.color else lineColor
                 val color1 = if (flakeColors) other.color else lineColor
                 val strength = if (all) 1f else max(
-                    cursorStrength(particle, mouseX, mouseY, mouseRange), cursorStrength(other, mouseX, mouseY, mouseRange)
+                    cursorStrength(particle, mouseX, mouseY, mouseRange),
+                    cursorStrength(other, mouseX, mouseY, mouseRange)
                 )
                 addLine(particle.x, particle.y, other.x, other.y, distance, color0, color1, strength)
             }
@@ -89,10 +90,12 @@ object ParticleRenderer {
     }
 
     internal fun lineMayBeVisible(first: Particle, second: Particle, width: Float, height: Float, padding: Float): Boolean =
-        !((first.x < -padding && second.x < -padding) ||
-            (first.x > width + padding && second.x > width + padding) ||
-            (first.y < -padding && second.y < -padding) ||
-            (first.y > height + padding && second.y > height + padding))
+        !(
+            (first.x < -padding && second.x < -padding) ||
+                (first.x > width + padding && second.x > width + padding) ||
+                (first.y < -padding && second.y < -padding) ||
+                (first.y > height + padding && second.y > height + padding)
+            )
 
     private fun cursorStrength(particle: Particle, mouseX: Float, mouseY: Float, mouseRange: Float): Float {
         val depth = 1f - Particle.distance(particle.x - mouseX, particle.y - mouseY) / mouseRange
@@ -100,7 +103,14 @@ object ParticleRenderer {
     }
 
     private fun addLine(
-        x0: Float, y0: Float, x1: Float, y1: Float, limit: Float, color0: Int, color1: Int, strength: Float = 1f
+        x0: Float,
+        y0: Float,
+        x1: Float,
+        y1: Float,
+        limit: Float,
+        color0: Int,
+        color1: Int,
+        strength: Float = 1f
     ) {
         val dx = x1 - x0
         val dy = y1 - y0

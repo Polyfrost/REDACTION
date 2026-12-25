@@ -1,25 +1,22 @@
 package org.polyfrost.redaction.client.features
 
+import net.minecraft.client.gui.screens.ChatScreen
+import net.minecraft.world.entity.player.Player
+import org.polyfrost.redaction.client.RedactionConfig
 //? if >1.8.9 {
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.renderer.Rect2i
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.HumanoidArm
-import net.minecraft.world.entity.player.Player
-import org.polyfrost.redaction.client.RedactionConfig
-import org.polyfrost.redaction.mixin.client.accessor.SpectatorGuiAccessor
+import net.minecraft.client.gui.components.spectator.SpectatorGui
 import net.minecraft.client.gui.spectator.categories.SpectatorPage
 //?} else {
 /*
-import net.minecraft.client.render.platform.GlStateManager
+import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.render.vertex.DefaultVertexFormat
 import net.minecraft.client.render.vertex.Tesselator
-import net.minecraft.client.options.GameOptions
-import net.minecraft.client.gui.screen.game.ChatScreen
-import net.minecraft.entity.living.player.PlayerEntity
+import net.minecraft.client.Options
 import org.lwjgl.opengl.Display
-import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.client.features.particles.ParticleRenderer.argb
 *///?}
 //? if >=1.21.8 {
@@ -211,14 +208,14 @@ object BlackBar {
         screenCenter: Int,
         y: Int,
         page: SpectatorPage,
-        spectatorGui: SpectatorGuiAccessor
+        spectatorGui: SpectatorGui
     ) {
         val x = screenCenter - HALF_HOTBAR_WIDTH + page.selectedSlot * SLOT_PITCH + selectionInset
         drawBackground(graphics, x.toFloat(), y.toFloat(), alpha, page.selectedSlot >= 0)
 
         for (slot in 0..8) {
-            //~ if <26.1 'invokeExtractSlot' -> 'invokeRenderSlot'
-            spectatorGui.invokeExtractSlot(
+            //~ if <26.1 'extractSlot' -> 'renderSlot'
+            spectatorGui.extractSlot(
                 graphics,
                 slot,
                 slotX(screenCenter, slot),
@@ -269,12 +266,17 @@ object BlackBar {
     private fun dividerWidth(realPixelInGuiPixels: Float) = max(RedactionConfig.blackbarDividerThickness, realPixelInGuiPixels)
 
     private fun drawBarLayers(
-        screenWidth: Int, selectionX: Float, y: Float, realPixelInGuiPixels: Float, alpha: Float, drawSelection: Boolean,
+        screenWidth: Int,
+        selectionX: Float,
+        y: Float,
+        realPixelInGuiPixels: Float,
+        alpha: Float,
+        drawSelection: Boolean,
         fill: (x: Float, y: Float, width: Float, height: Float, top: Int, bottom: Int) -> Unit
     ) {
         val left = screenWidth / 2 - HALF_HOTBAR_WIDTH
-        fun fillColor(x: Float, y: Float, width: Float, height: Float, color: PolyColor) =
-            fill(x, y, width, height, applyAlpha(color.argb, alpha), applyAlpha(color.bottomArgb, alpha))
+        fun fillColor(fx: Float, fy: Float, width: Float, height: Float, color: PolyColor) =
+            fill(fx, fy, width, height, applyAlpha(color.argb, alpha), applyAlpha(color.bottomArgb, alpha))
         fun dividers(point: Int) {
             if (!dividersShown(point)) return
             val width = dividerWidth(realPixelInGuiPixels)
@@ -287,8 +289,10 @@ object BlackBar {
         dividers(DIVIDERS_BEHIND_BAR)
         val cut = RedactionConfig.blackbarCutOff
         fillColor(
-            if (cut) (left + selectionInset).toFloat() else 0f, y,
-            (if (cut) HOTBAR_WIDTH - selectionInset * 2 else screenWidth).toFloat(), HOTBAR_HEIGHT.toFloat(),
+            if (cut) (left + selectionInset).toFloat() else 0f,
+            y,
+            (if (cut) HOTBAR_WIDTH - selectionInset * 2 else screenWidth).toFloat(),
+            HOTBAR_HEIGHT.toFloat(),
             RedactionConfig.blackbarColor
         )
         dividers(DIVIDERS_OVER_BAR)
@@ -316,7 +320,7 @@ object BlackBar {
         val name = if (key.isUnbound) "" else key.translatedKeyMessage.string
         //?} else {
         /*val code = mc.options.hotbarKeyBindings[slot].keyCode
-        val name = if (code == 0) "" else GameOptions.getKeyName(code)
+        val name = if (code == 0) "" else Options.getKeyName(code)
         *///?}
         return if (RedactionConfig.blackbarShortKeyNames) shortKeyName(name) else name
     }
@@ -352,7 +356,7 @@ object BlackBar {
 
     //? if 1.8.9 {
     /*
-    fun render(player: PlayerEntity) {
+    fun render(player: Player) {
         val scaledWidth = mc.window.guiScaledWidth
         val scaledHeight = mc.window.guiScaledHeight
         val left = scaledWidth / 2 - HALF_HOTBAR_WIDTH
@@ -389,5 +393,5 @@ object BlackBar {
         GlStateManager.enableAlphaTest()
         GlStateManager.enableTexture()
     }
-     *///?}
+    *///?}
 }

@@ -1,23 +1,11 @@
 {
 	"required": true,
-	"compatibilityLevel": "JAVA_8",
-	"minVersion": "0.7",
+	"compatibilityLevel": "${java}",
+	"minVersion": "0.8",
 	"package": "org.polyfrost.redaction.mixin",
 	"refmap": "mixins.redaction.refmap.json",
 	"injectors": {
 		"defaultRequire": 1,
 		"maxShiftBy": 5
-	},
-	"client": [
-		"client.CameraMixin_CustomHandFOV",
-		"client.FirstPersonHandsAndItemsRendererMixin_DisableHandLighting",
-		"client.HudMixin_RenderBlackBar",
-		"client.ScreenMixin_DrawSnow",
-		"client.SpectatorGuiMixin_RenderBlackBar",
-		"client.TitleScreenMixin_LastJoinedServer",
-		"client.ArmorHudMixin_BlackBarStyle",
-		"client.GuiRenderStateMixin_SingleBlur",
-		"client.accessor.GuiRenderStateAccessor",
-		"client.accessor.SpectatorGuiAccessor"
-	]
+	}
 }
