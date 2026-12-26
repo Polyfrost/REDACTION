@@ -37,20 +37,20 @@ import org.polyfrost.redaction.RedactionConstants
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
-import java.lang.ref.WeakReference
 //?} else {
 /*import com.mojang.blaze3d.platform.GlStateManager
 import net.minecraft.client.gui.GuiElement
 import org.lwjgl.input.Mouse
 import org.lwjgl.opengl.Display
 *///?}
+import net.minecraft.client.gui.screens.Screen
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.platform.ConfigPreview
 import org.polyfrost.oneconfig.utils.v1.dsl.mc
 import org.polyfrost.redaction.client.RedactionConfig
 import org.polyfrost.redaction.client.features.FrameEase
+import java.lang.ref.WeakReference
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.random.Random
@@ -65,7 +65,8 @@ object ParticleManager {
     private var smoothMouseY = Double.NaN
     private var parallaxAmount = 0f
 
-    private const val REOPEN_GAP = 0.25f
+    // longer than a slow frame, so low FPS doesn't look like reopening the preview
+    private const val PREVIEW_REOPEN_GAP = 1f
     private var openProgress = 0f
 
     val appearScale: Float get() = if (RedactionConfig.snowGrowIn) openProgress else 1f
@@ -194,7 +195,7 @@ object ParticleManager {
         }
 
         val seconds = frameTimer.tick()
-        if (screenChanged ?: (seconds > REOPEN_GAP)) {
+        if (screenChanged ?: (seconds > PREVIEW_REOPEN_GAP)) {
             openProgress = 0f
         } else {
             openProgress += (1f - openProgress) * FrameEase.factor(seconds, RedactionConfig.openAnimationSpeed)
@@ -304,11 +305,17 @@ object ParticleManager {
         //return Mouse.isButtonDown(button)
     }
 
+    private var lastScreen = WeakReference<Screen>(null)
+
+    private fun screenChanged(screen: Screen): Boolean {
+        if (screen === lastScreen.get()) return false
+        lastScreen = WeakReference(screen)
+        return true
+    }
+
     //? if >1.8.9 {
     private fun shouldRender(screen: Screen) =
         RedactionConfig.modEnabled && RedactionConfig.addSnow && screen is AbstractContainerScreen<*>
-
-    private var lastScreen = WeakReference<Screen>(null)
 
     private var drawPending = false
 
@@ -328,13 +335,11 @@ object ParticleManager {
         drawPending = false
         if (!shouldRender(screen)) return
 
-        val screenChanged = screen !== lastScreen.get()
-        if (screenChanged) lastScreen = WeakReference(screen)
         //~ if >=26.4 'xpos() * (graphics.guiWidth().toDouble() / mc.window.screenWidth)' -> 'getScaledXPos(mc.window)'
         val mouseX = mc.mouseHandler.getScaledXPos(mc.window)
         //~ if >=26.4 'ypos() * (graphics.guiHeight().toDouble() / mc.window.screenHeight)' -> 'getScaledYPos(mc.window)'
         val mouseY = mc.mouseHandler.getScaledYPos(mc.window)
-        updateAll(mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), screenChanged)
+        updateAll(mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), screenChanged(screen))
         drawPending = true
     }
 
@@ -388,10 +393,10 @@ object ParticleManager {
     }
     //?} else {
     /*@JvmStatic
-    fun renderParticlesLegacy() {
+    fun renderParticlesLegacy(screen: Screen) {
         if (!RedactionConfig.modEnabled || !RedactionConfig.addSnow) return
 
-        updateAll(legacyMouseX().toDouble(), legacyMouseY().toDouble(), mc.window.guiScaledWidth, mc.window.guiScaledHeight, null)
+        updateAll(legacyMouseX().toDouble(), legacyMouseY().toDouble(), mc.window.guiScaledWidth, mc.window.guiScaledHeight, screenChanged(screen))
 
         if (!RedactionConfig.snowAboveDim) drawSnowLegacy()
     }

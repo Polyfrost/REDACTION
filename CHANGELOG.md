@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the menu background blur going missing while a blurred OneConfig element is on screen
+- Fixed snow disappearing during lag and staying invisible below 4 FPS on 1.8.9 and in the settings preview
 
 ## [2.3.0] - 2026-12-20
 
