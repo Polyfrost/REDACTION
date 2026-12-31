@@ -26,27 +26,27 @@ object RedactionConfig : Config(
     const val SHAPE_SQUARE = 1
 
     @Switch(
-        title = "Global Mod Toggle",
+        title = "redaction.config.mod-enabled",
     )
     var modEnabled = true
 
     @Switch(
-        title = "Disable Hand Item Lighting",
-        description = "Render the held item and hand at full brightness.",
-        subcategory = "Hand"
+        title = "redaction.config.disable-hand-lighting",
+        description = "redaction.config.disable-hand-lighting.description",
+        subcategory = "redaction.config.category.hand"
     )
     var disableHandLighting = false
 
     @Switch(
-        title = "Custom Hand FOV",
-        description = "Uses an alternate field of view value for your hand and held item.",
-        subcategory = "Hand"
+        title = "redaction.config.custom-hand-fov",
+        description = "redaction.config.custom-hand-fov.description",
+        subcategory = "redaction.config.category.hand"
     )
     var customHandFOV = false
 
     @Slider(
-        title = "Hand FOV",
-        subcategory = "Hand",
+        title = "redaction.config.hand-fov",
+        subcategory = "redaction.config.category.hand",
         min = 10f,
         max = 170f
     )
@@ -55,118 +55,118 @@ object RedactionConfig : Config(
     val clampedHandFOV get() = handFOV.coerceIn(10, 170)
 
     @Switch(
-        title = "Rejoin Last Server Button",
-        description = "Adds a title screen button that rejoins the last server you played on.",
-        subcategory = "Title Screen"
+        title = "redaction.config.last-server-joined",
+        description = "redaction.config.last-server-joined.description",
+        subcategory = "redaction.config.category.title-screen"
     )
     var lastServerJoined = false
 
     @Include var lastServerIP = ""
 
     @Switch(
-        title = "Blackbar",
-        description = "Replaces the hotbar texture with a flat bar.",
-        category = "Blackbar",
-        subcategory = "Bar"
+        title = "redaction.config.blackbar",
+        description = "redaction.config.blackbar.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar"
     )
     var blackbar = false
 
     @Color(
-        title = "Bar Color",
-        description = "Supports gradient colors!",
-        category = "Blackbar",
-        subcategory = "Bar",
+        title = "redaction.config.blackbar-color",
+        description = "redaction.config.blackbar-color.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar",
         gradient = true
     )
     var blackbarColor = PolyColor.rgba(0, 0, 0, 64).withGradient(true, PolyColor.rgba(0, 0, 0, 128).argb)
 
     @Switch(
-        title = "Fit to Hotbar",
-        description = "Makes the bar hotbar-width instead of full width.",
-        category = "Blackbar",
-        subcategory = "Bar"
+        title = "redaction.config.blackbar-cut-off",
+        description = "redaction.config.blackbar-cut-off.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar"
     )
     var blackbarCutOff = false
 
     @Switch(
-        title = "Hide in Chat",
-        description = "Slides the bar down when chat is opened.",
-        category = "Blackbar",
-        subcategory = "Bar"
+        title = "redaction.config.blackbar-hide-in-chat",
+        description = "redaction.config.blackbar-hide-in-chat.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar"
     )
     var blackbarHideInChat = true
 
     @Switch(
-        title = "Hide Fully",
-        description = "Slides everything, instead of just the background",
-        category = "Blackbar",
-        subcategory = "Bar"
+        title = "redaction.config.blackbar-hide-all-in-chat",
+        description = "redaction.config.blackbar-hide-all-in-chat.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar"
     )
     var blackbarHideAllInChat = true
 
     @Switch(
-        title = "Compatibility mode",
-        description = "Draws slot frames from other mods in the bar's style.",
-        category = "Blackbar",
-        subcategory = "Bar"
+        title = "redaction.config.blackbar-restyle-other-mods",
+        description = "redaction.config.blackbar-restyle-other-mods.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.bar"
     )
     var blackbarRestyleOtherMods = true
 
     @Color(
-        title = "Selection Color",
-        description = "Supports gradient colors!",
-        category = "Blackbar",
-        subcategory = "Selection",
+        title = "redaction.config.blackbar-item-color",
+        description = "redaction.config.blackbar-item-color.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.selection",
         gradient = true
     )
     var blackbarItemColor = PolyColor.rgba(255, 255, 255, 128).withGradient(true, PolyColor.WHITE.argb)
 
     @Switch(
-        title = "Slot Sized Selection",
-        description = "Makes the selection exactly one slot wide.",
-        category = "Blackbar",
-        subcategory = "Selection"
+        title = "redaction.config.blackbar-narrow-selection",
+        description = "redaction.config.blackbar-narrow-selection.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.selection"
     )
     var blackbarNarrowSelection = false
 
     @Switch(
-        title = "Smooth Selection",
-        description = "Slides the selection between slots instead of jumping.",
-        category = "Blackbar",
-        subcategory = "Selection"
+        title = "redaction.config.blackbar-animate",
+        description = "redaction.config.blackbar-animate.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.selection"
     )
     var blackbarAnimate = true
 
     @Slider(
-        title = "Animation Speed",
-        description = "Speed of the selection box and hiding animations.",
-        category = "Blackbar",
-        subcategory = "Selection",
+        title = "redaction.config.blackbar-animation-speed",
+        description = "redaction.config.blackbar-animation-speed.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.selection",
         min = 5f,
         max = 100f
     )
     var blackbarAnimationSpeed = 20f
 
     @Switch(
-        title = "Slot Dividers",
-        category = "Blackbar",
-        subcategory = "Dividers"
+        title = "redaction.config.blackbar-dividers",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers"
     )
     var blackbarDividers = false
 
     @Color(
-        title = "Divider Color",
-        description = "Supports gradient colors!",
-        category = "Blackbar",
-        subcategory = "Dividers",
+        title = "redaction.config.blackbar-divider-color",
+        description = "redaction.config.blackbar-divider-color.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers",
         gradient = true
     )
     var blackbarDividerColor = PolyColor.rgba(255, 255, 255, 128)
 
     @Slider(
-        title = "Divider Thickness",
-        category = "Blackbar",
-        subcategory = "Dividers",
+        title = "redaction.config.blackbar-divider-thickness",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers",
         min = 0.25f,
         max = 4f,
         step = 0.25f
@@ -174,9 +174,9 @@ object RedactionConfig : Config(
     var blackbarDividerThickness = 0.5f
 
     @Slider(
-        title = "Divider Height",
-        category = "Blackbar",
-        subcategory = "Dividers",
+        title = "redaction.config.blackbar-divider-height",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers",
         min = 1f,
         max = 22f,
         step = 1f
@@ -184,57 +184,57 @@ object RedactionConfig : Config(
     var blackbarDividerHeight = 11f
 
     @Switch(
-        title = "Dividers Behind Bar",
-        description = "Draws the dividers under the bar, so the bar's color tints them.",
-        category = "Blackbar",
-        subcategory = "Dividers"
+        title = "redaction.config.blackbar-dividers-behind",
+        description = "redaction.config.blackbar-dividers-behind.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers"
     )
     var blackbarDividersBehind = false
 
     @Switch(
-        title = "Always Show Dividers",
-        description = "Draws all dividers on top of the selection instead of hiding covered ones.",
-        category = "Blackbar",
-        subcategory = "Dividers"
+        title = "redaction.config.blackbar-dividers-over-selection",
+        description = "redaction.config.blackbar-dividers-over-selection.description",
+        category = "redaction.config.category.blackbar",
+        subcategory = "redaction.config.category.dividers"
     )
     var blackbarDividersOverSelection = false
 
     @Switch(
-        title = "Slot Numbers",
-        category = "Slot Numbers",
-        subcategory = "Labels"
+        title = "redaction.config.blackbar-slot-numbers",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.labels"
     )
     var blackbarSlotNumbers = false
 
     @Switch(
-        title = "Show Keybinds",
-        description = "Shows the key bound to each slot instead of its number.",
-        category = "Slot Numbers",
-        subcategory = "Labels"
+        title = "redaction.config.blackbar-slot-keybinds",
+        description = "redaction.config.blackbar-slot-keybinds.description",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.labels"
     )
     var blackbarSlotKeybinds = true
 
     @Switch(
-        title = "Short Key Names",
-        description = "Left Shift becomes LS, Mouse 4 -> M4",
-        category = "Slot Numbers",
-        subcategory = "Labels"
+        title = "redaction.config.blackbar-short-key-names",
+        description = "redaction.config.blackbar-short-key-names.description",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.labels"
     )
     var blackbarShortKeyNames = true
 
     @Dropdown(
-        title = "Position",
-        description = "Where the label is placed.",
-        category = "Slot Numbers",
-        subcategory = "Appearance",
-        options = ["Top Left", "Top Right", "Bottom Left", "Bottom Right", "Center", "Top Center", "Bottom Center", "Center Left", "Center Right"]
+        title = "redaction.config.slot-number-position",
+        description = "redaction.config.slot-number-position.description",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance",
+        options = ["redaction.config.slot-number-position.option.top-left", "redaction.config.slot-number-position.option.top-right", "redaction.config.slot-number-position.option.bottom-left", "redaction.config.slot-number-position.option.bottom-right", "redaction.config.slot-number-position.option.center", "redaction.config.slot-number-position.option.top-center", "redaction.config.slot-number-position.option.bottom-center", "redaction.config.slot-number-position.option.center-left", "redaction.config.slot-number-position.option.center-right"]
     )
     var slotNumberPosition = 0
 
     @Slider(
-        title = "Scale",
-        category = "Slot Numbers",
-        subcategory = "Appearance",
+        title = "redaction.config.slot-number-scale",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance",
         min = 0.5f,
         max = 2f,
         step = 0.05f
@@ -242,66 +242,66 @@ object RedactionConfig : Config(
     var slotNumberScale = 1f
 
     @Color(
-        title = "Color",
-        category = "Slot Numbers",
-        subcategory = "Appearance"
+        title = "redaction.config.blackbar-slot-number-color",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance"
     )
     var blackbarSlotNumberColor = PolyColor.rgb(255, 255, 255)
 
     @Switch(
-        title = "Text Shadow",
-        category = "Slot Numbers",
-        subcategory = "Appearance"
+        title = "redaction.config.slot-number-shadow",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance"
     )
     var slotNumberShadow = false
 
     @Switch(
-        title = "Behind Items",
-        description = "Draws the labels under the items instead of over them.",
-        category = "Slot Numbers",
-        subcategory = "Appearance"
+        title = "redaction.config.slot-numbers-behind-items",
+        description = "redaction.config.slot-numbers-behind-items.description",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance"
     )
     var slotNumbersBehindItems = false
 
     @Switch(
-        title = "Invert Colors",
-        description = "Inverts whatever is behind the label.",
-        category = "Slot Numbers",
-        subcategory = "Appearance"
+        title = "redaction.config.blackbar-invert-slot-numbers",
+        description = "redaction.config.blackbar-invert-slot-numbers.description",
+        category = "redaction.config.category.slot-numbers",
+        subcategory = "redaction.config.category.appearance"
     )
     var blackbarInvertSlotNumbers = true
 
     @Switch(
-        title = "Inventory Snow",
-        description = "Adds moving particles in inventory screens.",
-        category = "Snow",
-        subcategory = "Snow"
+        title = "redaction.config.add-snow",
+        description = "redaction.config.add-snow.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow"
     )
     var addSnow = false
 
     @Slider(
-        title = "Snow Amount",
-        description = "How many flakes can be on screen.",
-        category = "Snow",
-        subcategory = "Snow",
+        title = "redaction.config.particles",
+        description = "redaction.config.particles.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow",
         min = 50f,
         max = 1000f
     )
     var particles = 100
 
     @Color(
-        title = "Snow Color",
-        description = "Use a gradient for multiple flake colors.",
-        category = "Snow",
-        subcategory = "Snow",
+        title = "redaction.config.snow-color",
+        description = "redaction.config.snow-color.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow",
         gradient = true
     )
     var snowColor = PolyColor.rgb(255, 255, 255)
 
     @Slider(
-        title = "Size Variation",
-        category = "Snow",
-        subcategory = "Snow",
+        title = "redaction.config.snow-size-variation",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow",
         min = 0f,
         max = 1f,
         step = 0.05f
@@ -309,10 +309,10 @@ object RedactionConfig : Config(
     var snowSizeVariation = 0.8f
 
     @Slider(
-        title = "Drift Speed",
-        description = "How quickly the snow moves around.",
-        category = "Snow",
-        subcategory = "Snow",
+        title = "redaction.config.snow-speed",
+        description = "redaction.config.snow-speed.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow",
         min = 0f,
         max = 5f,
         step = 0.05f
@@ -320,9 +320,9 @@ object RedactionConfig : Config(
     var snowSpeed = 1f
 
     @Slider(
-        title = "Gravity Strength",
-        category = "Snow",
-        subcategory = "Snow",
+        title = "redaction.config.snow-gravity",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow",
         min = -2f,
         max = 2f,
         step = 0.05f
@@ -330,85 +330,85 @@ object RedactionConfig : Config(
     var snowGravity = 0f
 
     @Switch(
-        title = "Draw Above Dimming",
-        description = "Draws the snow over the darkening",
-        category = "Snow",
-        subcategory = "Snow"
+        title = "redaction.config.snow-above-dim",
+        description = "redaction.config.snow-above-dim.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow"
     )
     var snowAboveDim = true
 
     @Switch(
-        title = "Snow Glow",
-        description = "Adds a soft glow around the snow. Menu blur must be on!",
-        category = "Snow",
-        subcategory = "Snow"
+        title = "redaction.config.snow-glow",
+        description = "redaction.config.snow-glow.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.snow"
     )
     var snowGlow = false
 
     @Switch(
-        title = "Draw Lines",
-        description = "Connects particles with lines.",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.connect-snow",
+        description = "redaction.config.connect-snow.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var connectSnow = true
 
     @Dropdown(
-        title = "Line Connection Mode",
-        category = "Snow",
-        subcategory = "Lines",
-        options = ["All Flakes", "Around Cursor", "To Cursor"]
+        title = "redaction.config.line-mode",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines",
+        options = ["redaction.config.line-mode.option.all-flakes", "redaction.config.line-mode.option.around-cursor", "redaction.config.line-mode.option.to-cursor"]
     )
     var lineMode = LINES_ALL
 
     @Slider(
-        title = "Line Distance",
-        description = "How close two particles must be to connect.",
-        category = "Snow",
-        subcategory = "Lines",
+        title = "redaction.config.line-distance",
+        description = "redaction.config.line-distance.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines",
         min = 10f,
         max = 150f
     )
     var lineDistance = 50f
 
     @Slider(
-        title = "Cursor Range",
-        description = "How close to the cursor a particle must be to draw a line.",
-        category = "Snow",
-        subcategory = "Lines",
+        title = "redaction.config.mouse-range",
+        description = "redaction.config.mouse-range.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines",
         min = 10f,
         max = 300f
     )
     var mouseRange = 70f
 
     @Dropdown(
-        title = "Range Shape",
-        description = "Whether Line Distance and Cursor Range is calculated using a circle or a square.",
-        category = "Snow",
-        subcategory = "Lines",
-        options = ["Circle", "Square"]
+        title = "redaction.config.range-shape",
+        description = "redaction.config.range-shape.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines",
+        options = ["redaction.config.range-shape.option.circle", "redaction.config.range-shape.option.square"]
     )
     var rangeShape = SHAPE_CIRCLE
 
     @Color(
-        title = "Line Color",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.line-color",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var lineColor = PolyColor.rgb(255, 255, 255)
 
     @Switch(
-        title = "Use Flake Colors",
-        description = "Colors each line with the particle colors instead of Line Color.",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.line-flake-colors",
+        description = "redaction.config.line-flake-colors.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var lineFlakeColors = false
 
     @Slider(
-        title = "Line Width",
-        category = "Snow",
-        subcategory = "Lines",
+        title = "redaction.config.line-width",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines",
         min = 0.1f,
         max = 5f,
         step = 0.1f
@@ -416,103 +416,103 @@ object RedactionConfig : Config(
     var lineWidth = 1f
 
     @Switch(
-        title = "Thin With Distance",
-        description = "Lines get thinner if they are starting to go out of range.",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.line-width-by-distance",
+        description = "redaction.config.line-width-by-distance.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var lineWidthByDistance = true
 
     @Switch(
-        title = "Fade With Distance",
-        description = "Lines get less bright if they are starting to go out of range.",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.line-fade",
+        description = "redaction.config.line-fade.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var lineFade = true
 
     @Switch(
-        title = "Line Glow",
-        description = "Gives the lines a glow. Needs menu blur!",
-        category = "Snow",
-        subcategory = "Lines"
+        title = "redaction.config.line-glow",
+        description = "redaction.config.line-glow.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.lines"
     )
     var lineGlow = false
 
     @Switch(
-        title = "Parallax",
-        description = "Move particles around based on cursor position.",
-        category = "Snow",
-        subcategory = "Parallax"
+        title = "redaction.config.snow-parallax",
+        description = "redaction.config.snow-parallax.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.parallax"
     )
     var snowParallax = true
 
     @Slider(
-        title = "Parallax Strength",
-        description = "How far the particles shift.",
-        category = "Snow",
-        subcategory = "Parallax",
+        title = "redaction.config.parallax-strength",
+        description = "redaction.config.parallax-strength.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.parallax",
         min = 1f,
         max = 50f
     )
     var parallaxStrength = 25f
 
     @Slider(
-        title = "Parallax Smoothing",
-        description = "How fast the parallax eases.",
-        category = "Snow",
-        subcategory = "Parallax",
+        title = "redaction.config.parallax-speed",
+        description = "redaction.config.parallax-speed.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.parallax",
         min = 1f,
         max = 50f
     )
     var parallaxSpeed = 25f
 
     @Switch(
-        title = "Stronger Near Cursor",
-        description = "Flakes near the cursor shift more, rather than evenly.",
-        category = "Snow",
-        subcategory = "Parallax"
+        title = "redaction.config.parallax-falloff",
+        description = "redaction.config.parallax-falloff.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.parallax"
     )
     var parallaxFalloff = true
 
     @Slider(
-        title = "Parallax Falloff Radius",
-        category = "Snow",
-        subcategory = "Parallax",
+        title = "redaction.config.parallax-falloff-radius",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.parallax",
         min = 20f,
         max = 400f
     )
     var parallaxFalloffRadius = 250f
 
     @Switch(
-        title = "Cursor Repel",
-        description = "Push particles around. Hold right click to pull them in instead.",
-        category = "Snow",
-        subcategory = "Repel"
+        title = "redaction.config.snow-repel",
+        description = "redaction.config.snow-repel.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.repel"
     )
     var snowRepel = true
 
     @Switch(
-        title = "Only While Clicking",
-        description = "Only pushes while left click is held. Right click still pulls.",
-        category = "Snow",
-        subcategory = "Repel"
+        title = "redaction.config.repel-on-click",
+        description = "redaction.config.repel-on-click.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.repel"
     )
     var repelOnClick = true
 
     @Slider(
-        title = "Repel Radius",
-        category = "Snow",
-        subcategory = "Repel",
+        title = "redaction.config.repel-radius",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.repel",
         min = 10f,
         max = 200f
     )
     var repelRadius = 60f
 
     @Slider(
-        title = "Repel Strength",
-        category = "Snow",
-        subcategory = "Repel",
+        title = "redaction.config.repel-strength",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.repel",
         min = 0.1f,
         max = 3f,
         step = 0.05f
@@ -520,25 +520,25 @@ object RedactionConfig : Config(
     var repelStrength = 0.6f
 
     @Switch(
-        title = "Fade In",
-        description = "Fades everything in when a screen opens.",
-        category = "Snow",
-        subcategory = "Opening"
+        title = "redaction.config.snow-fade-in",
+        description = "redaction.config.snow-fade-in.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.opening"
     )
     var snowFadeIn = true
 
     @Switch(
-        title = "Grow In",
-        description = "scales everything in when a screen opens.",
-        category = "Snow",
-        subcategory = "Opening"
+        title = "redaction.config.snow-grow-in",
+        description = "redaction.config.snow-grow-in.description",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.opening"
     )
     var snowGrowIn = false
 
     @Slider(
-        title = "Opening Speed",
-        category = "Snow",
-        subcategory = "Opening",
+        title = "redaction.config.open-animation-speed",
+        category = "redaction.config.category.snow",
+        subcategory = "redaction.config.category.opening",
         min = 1f,
         max = 30f
     )
@@ -554,7 +554,7 @@ object RedactionConfig : Config(
             "blackbarDividersBehind", "blackbarDividersOverSelection"
         ).forEach { addDependency(it, "blackbar") }
         addDependency("blackbarHideAllInChat", "blackbarHideInChat")
-        addDependency("blackbarAnimationSpeed", "Smooth Selection or Hide in Chat") {
+        addDependency("blackbarAnimationSpeed", "redaction.config.dependency.smooth-selection-or-hide-in-chat") {
             if (blackbarAnimate || blackbarHideInChat) Property.Display.SHOWN else Property.Display.DISABLED
         }
         listOf(
@@ -594,7 +594,7 @@ object RedactionConfig : Config(
         listOf("parallaxStrength", "parallaxSpeed", "parallaxFalloff", "parallaxFalloffRadius").forEach { addDependency(it, "snowParallax") }
         addDependency("parallaxFalloffRadius", "parallaxFalloff")
         listOf("repelOnClick", "repelRadius", "repelStrength").forEach { addDependency(it, "snowRepel") }
-        addDependency("openAnimationSpeed", "Fade In or Grow In") {
+        addDependency("openAnimationSpeed", "redaction.config.dependency.fade-in-or-grow-in") {
             if (snowFadeIn || snowGrowIn) Property.Display.SHOWN else Property.Display.DISABLED
         }
 
