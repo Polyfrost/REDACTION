@@ -589,6 +589,9 @@ object RedactionConfig : Config(
             "lineMode", "lineDistance", "mouseRange", "rangeShape", "lineColor", "lineFlakeColors", "lineWidth",
             "lineWidthByDistance", "lineFade", "lineGlow"
         ).forEach { addDependency(it, "connectSnow") }
+        addDependency("lineColor", "Use Flake Colors or Line Connection Mode") {
+            if (lineFlakeColors && lineMode != LINES_TO_CURSOR) Property.Display.DISABLED else Property.Display.SHOWN
+        }
         hideIf("lineDistance") { lineMode == LINES_TO_CURSOR }
         hideIf("mouseRange") { lineMode == LINES_ALL }
         listOf("parallaxStrength", "parallaxSpeed", "parallaxFalloff", "parallaxFalloffRadius").forEach { addDependency(it, "snowParallax") }
